@@ -1,0 +1,22 @@
+{
+  "alert_id": "monitor-4f2295f2-e7e9-43a9-85cd-82bb4a34ba47",
+  "alerts": [
+    {
+      "type": "ml_anomaly",
+      "rule": "ML Anomaly Detection",
+      "severity": "medium",
+      "src": "142.251.153.119",
+      "dst": "192.168.100.29",
+      "score": 0.6129
+    },
+    {
+      "type": "ml_anomaly",
+      "rule": "ML Anomaly Detection",
+      "severity": "medium",
+      "src": "0.0.0.0",
+      "dst": "255.255.255.255",
+      "score": 0.6013
+    }
+  ],
+  "captured_at": "2026-04-25T06:28:16.192160"
+}

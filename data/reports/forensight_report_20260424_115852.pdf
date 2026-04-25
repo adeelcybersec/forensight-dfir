@@ -1,0 +1,1611 @@
+%PDF-1.4
+%“Œ‹ž ReportLab Generated PDF document (opensource)
+1 0 obj
+<<
+/F1 2 0 R /F2 3 0 R
+>>
+endobj
+2 0 obj
+<<
+/BaseFont /Helvetica /Encoding /WinAnsiEncoding /Name /F1 /Subtype /Type1 /Type /Font
+>>
+endobj
+3 0 obj
+<<
+/BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding /Name /F2 /Subtype /Type1 /Type /Font
+>>
+endobj
+4 0 obj
+<<
+/Contents 12 0 R /MediaBox [ 0 0 595.2756 841.8898 ] /Parent 11 0 R /Resources <<
+/Font 1 0 R /ProcSet [ /PDF /Text /ImageB /ImageC /ImageI ]
+>> /Rotate 0 /Trans <<
+
+>> 
+  /Type /Page
+>>
+endobj
+5 0 obj
+<<
+/Contents 13 0 R /MediaBox [ 0 0 595.2756 841.8898 ] /Parent 11 0 R /Resources <<
+/Font 1 0 R /ProcSet [ /PDF /Text /ImageB /ImageC /ImageI ]
+>> /Rotate 0 /Trans <<
+
+>> 
+  /Type /Page
+>>
+endobj
+6 0 obj
+<<
+/Contents 14 0 R /MediaBox [ 0 0 595.2756 841.8898 ] /Parent 11 0 R /Resources <<
+/Font 1 0 R /ProcSet [ /PDF /Text /ImageB /ImageC /ImageI ]
+>> /Rotate 0 /Trans <<
+
+>> 
+  /Type /Page
+>>
+endobj
+7 0 obj
+<<
+/Contents 15 0 R /MediaBox [ 0 0 595.2756 841.8898 ] /Parent 11 0 R /Resources <<
+/Font 1 0 R /ProcSet [ /PDF /Text /ImageB /ImageC /ImageI ]
+>> /Rotate 0 /Trans <<
+
+>> 
+  /Type /Page
+>>
+endobj
+8 0 obj
+<<
+/Contents 16 0 R /MediaBox [ 0 0 595.2756 841.8898 ] /Parent 11 0 R /Resources <<
+/Font 1 0 R /ProcSet [ /PDF /Text /ImageB /ImageC /ImageI ]
+>> /Rotate 0 /Trans <<
+
+>> 
+  /Type /Page
+>>
+endobj
+9 0 obj
+<<
+/PageMode /UseNone /Pages 11 0 R /Type /Catalog
+>>
+endobj
+10 0 obj
+<<
+/Author (\(anonymous\)) /CreationDate (D:20260424165852+05'00') /Creator (\(unspecified\)) /Keywords () /ModDate (D:20260424165852+05'00') /Producer (ReportLab PDF Library - \(opensource\)) 
+  /Subject (\(unspecified\)) /Title (\(anonymous\)) /Trapped /False
+>>
+endobj
+11 0 obj
+<<
+/Count 5 /Kids [ 4 0 R 5 0 R 6 0 R 7 0 R 8 0 R ] /Type /Pages
+>>
+endobj
+12 0 obj
+<<
+/Length 10541
+>>
+stream
+1 0 0 1 0 0 cm  BT /F1 12 Tf 14.4 TL ET
+q
+1 0 0 1 51.35433 764.5354 cm
+q
+.086275 .196078 .309804 rg
+BT 1 0 0 1 0 4 Tm /F2 22 Tf 26 TL 159.5045 0 Td (ForenSight DFIR) Tj T* -159.5045 0 Td ET
+Q
+Q
+q
+1 0 0 1 51.35433 744.5354 cm
+q
+.141176 .341176 .478431 rg
+BT 1 0 0 1 0 4 Tm /F1 12 Tf 16 TL (Digital Forensic Incident Response Report) Tj T* ET
+Q
+Q
+q
+1 0 0 1 51.35433 729.5354 cm
+q
+.317647 .380392 .435294 rg
+BT 1 0 0 1 0 2.5 Tm /F1 8.5 Tf 11 TL (Generated: 2026-04-24 11:58:52 UTC) Tj T* ET
+Q
+Q
+q
+1 0 0 1 51.35433 718.5354 cm
+q
+.317647 .380392 .435294 rg
+BT 1 0 0 1 0 2.5 Tm /F1 8.5 Tf 11 TL (Incident Scope: 058709e0-34d3-48de-95b5-3072b28b0121) Tj T* ET
+Q
+Q
+q
+1 0 0 1 51.35433 707.5354 cm
+q
+.317647 .380392 .435294 rg
+BT 1 0 0 1 0 2.5 Tm /F1 8.5 Tf 11 TL (Alerts: 35 | Evidence Items: 30 | Custody Entries: 62) Tj T* ET
+Q
+Q
+q
+1 0 0 1 51.35433 699.5354 cm
+q
+2 w
+1 J
+.086275 .196078 .309804 RG
+n 0 0 m 492.5669 0 l S
+Q
+Q
+q
+1 0 0 1 51.35433 673.5354 cm
+q
+.086275 .196078 .309804 rg
+BT 1 0 0 1 0 3 Tm /F2 13 Tf 16 TL (1. Incident Summary) Tj T* ET
+Q
+Q
+q
+1 0 0 1 99.2126 507.5354 cm
+q
+.086275 .196078 .309804 rg
+n 0 160 396.8504 -20 re f*
+1 1 1 rg
+n 0 140 396.8504 -20 re f*
+.933333 .960784 .972549 rg
+n 0 120 396.8504 -20 re f*
+1 1 1 rg
+n 0 100 396.8504 -20 re f*
+.933333 .960784 .972549 rg
+n 0 80 396.8504 -20 re f*
+1 1 1 rg
+n 0 60 396.8504 -20 re f*
+.933333 .960784 .972549 rg
+n 0 40 396.8504 -20 re f*
+1 1 1 rg
+n 0 20 396.8504 -20 re f*
+1 1 1 rg
+BT /F2 8.5 Tf 12 TL ET
+BT 1 0 0 1 5 147.5 Tm (Metric) Tj T* ET
+BT 1 0 0 1 175.0787 147.5 Tm (Value) Tj T* ET
+0 0 0 rg
+BT /F1 7.8 Tf 12 TL ET
+BT 1 0 0 1 5 128.2 Tm (Total Alerts) Tj T* ET
+BT 1 0 0 1 175.0787 128.2 Tm (35) Tj T* ET
+BT 1 0 0 1 5 108.2 Tm (Critical Severity Alerts) Tj T* ET
+BT 1 0 0 1 175.0787 108.2 Tm (0) Tj T* ET
+BT 1 0 0 1 5 88.2 Tm (High Severity Alerts) Tj T* ET
+BT 1 0 0 1 175.0787 88.2 Tm (0) Tj T* ET
+BT 1 0 0 1 5 68.2 Tm (Medium Severity Alerts) Tj T* ET
+BT 1 0 0 1 175.0787 68.2 Tm (35) Tj T* ET
+BT 1 0 0 1 5 48.2 Tm (ML Anomaly Alerts) Tj T* ET
+BT 1 0 0 1 175.0787 48.2 Tm (35) Tj T* ET
+BT 1 0 0 1 5 28.2 Tm (Evidence Artifacts) Tj T* ET
+BT 1 0 0 1 175.0787 28.2 Tm (30) Tj T* ET
+BT 1 0 0 1 5 8.2 Tm (Chain of Custody Entries) Tj T* ET
+BT 1 0 0 1 175.0787 8.2 Tm (62) Tj T* ET
+q
+1 J
+1 j
+.780392 .835294 .878431 RG
+.4 w
+n 0 160 m 396.8504 160 l S
+n 0 0 m 396.8504 0 l S
+n 0 0 m 0 160 l S
+n 396.8504 0 m 396.8504 160 l S
+n 0 140 m 396.8504 140 l S
+n 0 120 m 396.8504 120 l S
+n 0 100 m 396.8504 100 l S
+n 0 80 m 396.8504 80 l S
+n 0 60 m 396.8504 60 l S
+n 0 40 m 396.8504 40 l S
+n 0 20 m 396.8504 20 l S
+n 170.0787 0 m 170.0787 160 l S
+Q
+Q
+Q
+q
+1 0 0 1 51.35433 496.1969 cm
+Q
+q
+1 0 0 1 51.35433 466.1969 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 15 Tm /F1 9 Tf 12 TL -0.103692 Tw (This report consolidates the alerts detected during the incident window, the evidence collected automatically by the platform,) Tj T* 0 Tw (and the append-only chain-of-custody trail used to preserve forensic integrity.) Tj T* ET
+Q
+Q
+q
+1 0 0 1 51.35433 457.5276 cm
+Q
+q
+1 0 0 1 51.35433 431.5276 cm
+q
+.086275 .196078 .309804 rg
+BT 1 0 0 1 0 3 Tm /F2 13 Tf 16 TL (2. Attack Timeline) Tj T* ET
+Q
+Q
+q
+1 0 0 1 80.7874 65.52756 cm
+q
+.086275 .196078 .309804 rg
+n 0 360 433.7008 -20 re f*
+1 1 1 rg
+n 0 340 433.7008 -20 re f*
+.933333 .960784 .972549 rg
+n 0 320 433.7008 -20 re f*
+1 1 1 rg
+n 0 300 433.7008 -20 re f*
+.933333 .960784 .972549 rg
+n 0 280 433.7008 -20 re f*
+1 1 1 rg
+n 0 260 433.7008 -20 re f*
+.933333 .960784 .972549 rg
+n 0 240 433.7008 -20 re f*
+1 1 1 rg
+n 0 220 433.7008 -20 re f*
+.933333 .960784 .972549 rg
+n 0 200 433.7008 -20 re f*
+1 1 1 rg
+n 0 180 433.7008 -20 re f*
+.933333 .960784 .972549 rg
+n 0 160 433.7008 -20 re f*
+1 1 1 rg
+n 0 140 433.7008 -20 re f*
+.933333 .960784 .972549 rg
+n 0 120 433.7008 -20 re f*
+1 1 1 rg
+n 0 100 433.7008 -20 re f*
+.933333 .960784 .972549 rg
+n 0 80 433.7008 -20 re f*
+1 1 1 rg
+n 0 60 433.7008 -20 re f*
+.933333 .960784 .972549 rg
+n 0 40 433.7008 -20 re f*
+1 1 1 rg
+n 0 20 433.7008 -20 re f*
+.792157 .541176 .015686 rg
+n 314.6457 340 68.0315 -20 re f*
+.792157 .541176 .015686 rg
+n 314.6457 320 68.0315 -20 re f*
+.792157 .541176 .015686 rg
+n 314.6457 300 68.0315 -20 re f*
+.792157 .541176 .015686 rg
+n 314.6457 280 68.0315 -20 re f*
+.792157 .541176 .015686 rg
+n 314.6457 260 68.0315 -20 re f*
+.792157 .541176 .015686 rg
+n 314.6457 240 68.0315 -20 re f*
+.792157 .541176 .015686 rg
+n 314.6457 220 68.0315 -20 re f*
+.792157 .541176 .015686 rg
+n 314.6457 200 68.0315 -20 re f*
+.792157 .541176 .015686 rg
+n 314.6457 180 68.0315 -20 re f*
+.792157 .541176 .015686 rg
+n 314.6457 160 68.0315 -20 re f*
+.792157 .541176 .015686 rg
+n 314.6457 140 68.0315 -20 re f*
+.792157 .541176 .015686 rg
+n 314.6457 120 68.0315 -20 re f*
+.792157 .541176 .015686 rg
+n 314.6457 100 68.0315 -20 re f*
+.792157 .541176 .015686 rg
+n 314.6457 80 68.0315 -20 re f*
+.792157 .541176 .015686 rg
+n 314.6457 60 68.0315 -20 re f*
+.792157 .541176 .015686 rg
+n 314.6457 40 68.0315 -20 re f*
+.792157 .541176 .015686 rg
+n 314.6457 20 68.0315 -20 re f*
+1 1 1 rg
+BT /F2 8.5 Tf 12 TL ET
+BT 1 0 0 1 5 347.5 Tm (Timestamp) Tj T* ET
+BT 1 0 0 1 95.70866 347.5 Tm (Attack Type) Tj T* ET
+BT 1 0 0 1 220.4331 347.5 Tm (Source) Tj T* ET
+BT 1 0 0 1 319.6457 347.5 Tm (Severity) Tj T* ET
+BT 1 0 0 1 387.6772 347.5 Tm (ML Score) Tj T* ET
+0 0 0 rg
+BT /F1 7.8 Tf 12 TL ET
+BT 1 0 0 1 5 328.2 Tm (2026-04-24 11:49:44) Tj T* ET
+BT 1 0 0 1 95.70866 328.2 Tm (Ml Anomaly) Tj T* ET
+BT 1 0 0 1 220.4331 328.2 Tm (142.251.38.14) Tj T* ET
+1 1 1 rg
+BT 1 0 0 1 319.6457 328.2 Tm (MEDIUM) Tj T* ET
+0 0 0 rg
+BT 1 0 0 1 387.6772 328.2 Tm (0.61) Tj T* ET
+BT 1 0 0 1 5 308.2 Tm (2026-04-24 11:49:44) Tj T* ET
+BT 1 0 0 1 95.70866 308.2 Tm (Ml Anomaly) Tj T* ET
+BT 1 0 0 1 220.4331 308.2 Tm (142.251.38.46) Tj T* ET
+1 1 1 rg
+BT 1 0 0 1 319.6457 308.2 Tm (MEDIUM) Tj T* ET
+0 0 0 rg
+BT 1 0 0 1 387.6772 308.2 Tm (0.61) Tj T* ET
+BT 1 0 0 1 5 288.2 Tm (2026-04-24 11:49:44) Tj T* ET
+BT 1 0 0 1 95.70866 288.2 Tm (Ml Anomaly) Tj T* ET
+BT 1 0 0 1 220.4331 288.2 Tm (142.251.155.119) Tj T* ET
+1 1 1 rg
+BT 1 0 0 1 319.6457 288.2 Tm (MEDIUM) Tj T* ET
+0 0 0 rg
+BT 1 0 0 1 387.6772 288.2 Tm (0.61) Tj T* ET
+BT 1 0 0 1 5 268.2 Tm (2026-04-24 11:49:44) Tj T* ET
+BT 1 0 0 1 95.70866 268.2 Tm (Ml Anomaly) Tj T* ET
+BT 1 0 0 1 220.4331 268.2 Tm (192.168.100.1) Tj T* ET
+1 1 1 rg
+BT 1 0 0 1 319.6457 268.2 Tm (MEDIUM) Tj T* ET
+0 0 0 rg
+BT 1 0 0 1 387.6772 268.2 Tm (0.61) Tj T* ET
+BT 1 0 0 1 5 248.2 Tm (2026-04-24 11:49:44) Tj T* ET
+BT 1 0 0 1 95.70866 248.2 Tm (Ml Anomaly) Tj T* ET
+BT 1 0 0 1 220.4331 248.2 Tm (142.250.187.3) Tj T* ET
+1 1 1 rg
+BT 1 0 0 1 319.6457 248.2 Tm (MEDIUM) Tj T* ET
+0 0 0 rg
+BT 1 0 0 1 387.6772 248.2 Tm (0.61) Tj T* ET
+BT 1 0 0 1 5 228.2 Tm (2026-04-24 11:50:02) Tj T* ET
+BT 1 0 0 1 95.70866 228.2 Tm (Ml Anomaly) Tj T* ET
+BT 1 0 0 1 220.4331 228.2 Tm (0.0.0.0) Tj T* ET
+1 1 1 rg
+BT 1 0 0 1 319.6457 228.2 Tm (MEDIUM) Tj T* ET
+0 0 0 rg
+BT 1 0 0 1 387.6772 228.2 Tm (0.60) Tj T* ET
+BT 1 0 0 1 5 208.2 Tm (2026-04-24 11:50:02) Tj T* ET
+BT 1 0 0 1 95.70866 208.2 Tm (Ml Anomaly) Tj T* ET
+BT 1 0 0 1 220.4331 208.2 Tm (20.195.84.7) Tj T* ET
+1 1 1 rg
+BT 1 0 0 1 319.6457 208.2 Tm (MEDIUM) Tj T* ET
+0 0 0 rg
+BT 1 0 0 1 387.6772 208.2 Tm (0.61) Tj T* ET
+BT 1 0 0 1 5 188.2 Tm (2026-04-24 11:50:19) Tj T* ET
+BT 1 0 0 1 95.70866 188.2 Tm (Ml Anomaly) Tj T* ET
+BT 1 0 0 1 220.4331 188.2 Tm (20.42.73.31) Tj T* ET
+1 1 1 rg
+BT 1 0 0 1 319.6457 188.2 Tm (MEDIUM) Tj T* ET
+0 0 0 rg
+BT 1 0 0 1 387.6772 188.2 Tm (0.61) Tj T* ET
+BT 1 0 0 1 5 168.2 Tm (2026-04-24 11:50:19) Tj T* ET
+BT 1 0 0 1 95.70866 168.2 Tm (Ml Anomaly) Tj T* ET
+BT 1 0 0 1 220.4331 168.2 Tm (142.250.202.238) Tj T* ET
+1 1 1 rg
+BT 1 0 0 1 319.6457 168.2 Tm (MEDIUM) Tj T* ET
+0 0 0 rg
+BT 1 0 0 1 387.6772 168.2 Tm (0.61) Tj T* ET
+BT 1 0 0 1 5 148.2 Tm (2026-04-24 11:52:00) Tj T* ET
+BT 1 0 0 1 95.70866 148.2 Tm (Ml Anomaly) Tj T* ET
+BT 1 0 0 1 220.4331 148.2 Tm (4.186.9.165) Tj T* ET
+1 1 1 rg
+BT 1 0 0 1 319.6457 148.2 Tm (MEDIUM) Tj T* ET
+0 0 0 rg
+BT 1 0 0 1 387.6772 148.2 Tm (0.61) Tj T* ET
+BT 1 0 0 1 5 128.2 Tm (2026-04-24 11:52:44) Tj T* ET
+BT 1 0 0 1 95.70866 128.2 Tm (Ml Anomaly) Tj T* ET
+BT 1 0 0 1 220.4331 128.2 Tm (142.250.202.174) Tj T* ET
+1 1 1 rg
+BT 1 0 0 1 319.6457 128.2 Tm (MEDIUM) Tj T* ET
+0 0 0 rg
+BT 1 0 0 1 387.6772 128.2 Tm (0.61) Tj T* ET
+BT 1 0 0 1 5 108.2 Tm (2026-04-24 11:54:14) Tj T* ET
+BT 1 0 0 1 95.70866 108.2 Tm (Ml Anomaly) Tj T* ET
+BT 1 0 0 1 220.4331 108.2 Tm (142.251.151.119) Tj T* ET
+1 1 1 rg
+BT 1 0 0 1 319.6457 108.2 Tm (MEDIUM) Tj T* ET
+0 0 0 rg
+BT 1 0 0 1 387.6772 108.2 Tm (0.61) Tj T* ET
+BT 1 0 0 1 5 88.2 Tm (2026-04-24 11:54:14) Tj T* ET
+BT 1 0 0 1 95.70866 88.2 Tm (Ml Anomaly) Tj T* ET
+BT 1 0 0 1 220.4331 88.2 Tm (142.250.202.163) Tj T* ET
+1 1 1 rg
+BT 1 0 0 1 319.6457 88.2 Tm (MEDIUM) Tj T* ET
+0 0 0 rg
+BT 1 0 0 1 387.6772 88.2 Tm (0.61) Tj T* ET
+BT 1 0 0 1 5 68.2 Tm (2026-04-24 11:54:14) Tj T* ET
+BT 1 0 0 1 95.70866 68.2 Tm (Ml Anomaly) Tj T* ET
+BT 1 0 0 1 220.4331 68.2 Tm (216.239.34.223) Tj T* ET
+1 1 1 rg
+BT 1 0 0 1 319.6457 68.2 Tm (MEDIUM) Tj T* ET
+0 0 0 rg
+BT 1 0 0 1 387.6772 68.2 Tm (0.60) Tj T* ET
+BT 1 0 0 1 5 48.2 Tm (2026-04-24 11:54:14) Tj T* ET
+BT 1 0 0 1 95.70866 48.2 Tm (Ml Anomaly) Tj T* ET
+BT 1 0 0 1 220.4331 48.2 Tm (142.251.38.2) Tj T* ET
+1 1 1 rg
+BT 1 0 0 1 319.6457 48.2 Tm (MEDIUM) Tj T* ET
+0 0 0 rg
+BT 1 0 0 1 387.6772 48.2 Tm (0.61) Tj T* ET
+BT 1 0 0 1 5 28.2 Tm (2026-04-24 11:54:14) Tj T* ET
+BT 1 0 0 1 95.70866 28.2 Tm (Ml Anomaly) Tj T* ET
+BT 1 0 0 1 220.4331 28.2 Tm (142.250.202.202) Tj T* ET
+1 1 1 rg
+BT 1 0 0 1 319.6457 28.2 Tm (MEDIUM) Tj T* ET
+0 0 0 rg
+BT 1 0 0 1 387.6772 28.2 Tm (0.61) Tj T* ET
+BT 1 0 0 1 5 8.2 Tm (2026-04-24 11:54:14) Tj T* ET
+BT 1 0 0 1 95.70866 8.2 Tm (Ml Anomaly) Tj T* ET
+BT 1 0 0 1 220.4331 8.2 Tm (142.250.202.234) Tj T* ET
+1 1 1 rg
+BT 1 0 0 1 319.6457 8.2 Tm (MEDIUM) Tj T* ET
+0 0 0 rg
+BT 1 0 0 1 387.6772 8.2 Tm (0.62) Tj T* ET
+q
+1 J
+1 j
+.780392 .835294 .878431 RG
+.4 w
+n 0 360 m 433.7008 360 l S
+n 0 0 m 0 360 l S
+n 433.7008 0 m 433.7008 360 l S
+n 0 0 m 433.7008 0 l S
+n 0 340 m 433.7008 340 l S
+n 0 320 m 433.7008 320 l S
+n 0 300 m 433.7008 300 l S
+n 0 280 m 433.7008 280 l S
+n 0 260 m 433.7008 260 l S
+n 0 240 m 433.7008 240 l S
+n 0 220 m 433.7008 220 l S
+n 0 200 m 433.7008 200 l S
+n 0 180 m 433.7008 180 l S
+n 0 160 m 433.7008 160 l S
+n 0 140 m 433.7008 140 l S
+n 0 120 m 433.7008 120 l S
+n 0 100 m 433.7008 100 l S
+n 0 80 m 433.7008 80 l S
+n 0 60 m 433.7008 60 l S
+n 0 40 m 433.7008 40 l S
+n 0 20 m 433.7008 20 l S
+n 90.70866 0 m 90.70866 360 l S
+n 215.4331 0 m 215.4331 360 l S
+n 314.6457 0 m 314.6457 360 l S
+n 382.6772 0 m 382.6772 360 l S
+Q
+Q
+Q
+ 
+endstream
+endobj
+13 0 obj
+<<
+/Length 12081
+>>
+stream
+1 0 0 1 0 0 cm  BT /F1 12 Tf 14.4 TL ET
+q
+1 0 0 1 80.7874 610.5354 cm
+q
+.086275 .196078 .309804 rg
+n 0 180 433.7008 -20 re f*
+1 1 1 rg
+n 0 160 433.7008 -20 re f*
+.933333 .960784 .972549 rg
+n 0 140 433.7008 -20 re f*
+1 1 1 rg
+n 0 120 433.7008 -20 re f*
+.933333 .960784 .972549 rg
+n 0 100 433.7008 -20 re f*
+1 1 1 rg
+n 0 80 433.7008 -20 re f*
+.933333 .960784 .972549 rg
+n 0 60 433.7008 -20 re f*
+1 1 1 rg
+n 0 40 433.7008 -20 re f*
+.933333 .960784 .972549 rg
+n 0 20 433.7008 -20 re f*
+.792157 .541176 .015686 rg
+n 314.6457 160 68.0315 -20 re f*
+.792157 .541176 .015686 rg
+n 314.6457 140 68.0315 -20 re f*
+.792157 .541176 .015686 rg
+n 314.6457 120 68.0315 -20 re f*
+.792157 .541176 .015686 rg
+n 314.6457 100 68.0315 -20 re f*
+.792157 .541176 .015686 rg
+n 314.6457 80 68.0315 -20 re f*
+.792157 .541176 .015686 rg
+n 314.6457 60 68.0315 -20 re f*
+.792157 .541176 .015686 rg
+n 314.6457 40 68.0315 -20 re f*
+.792157 .541176 .015686 rg
+n 314.6457 20 68.0315 -20 re f*
+1 1 1 rg
+BT /F2 8.5 Tf 12 TL ET
+BT 1 0 0 1 5 167.5 Tm (Timestamp) Tj T* ET
+BT 1 0 0 1 95.70866 167.5 Tm (Attack Type) Tj T* ET
+BT 1 0 0 1 220.4331 167.5 Tm (Source) Tj T* ET
+BT 1 0 0 1 319.6457 167.5 Tm (Severity) Tj T* ET
+BT 1 0 0 1 387.6772 167.5 Tm (ML Score) Tj T* ET
+0 0 0 rg
+BT /F1 7.8 Tf 12 TL ET
+BT 1 0 0 1 5 148.2 Tm (2026-04-24 11:54:36) Tj T* ET
+BT 1 0 0 1 95.70866 148.2 Tm (Ml Anomaly) Tj T* ET
+BT 1 0 0 1 220.4331 148.2 Tm (18.97.36.69) Tj T* ET
+1 1 1 rg
+BT 1 0 0 1 319.6457 148.2 Tm (MEDIUM) Tj T* ET
+0 0 0 rg
+BT 1 0 0 1 387.6772 148.2 Tm (0.60) Tj T* ET
+BT 1 0 0 1 5 128.2 Tm (2026-04-24 11:54:57) Tj T* ET
+BT 1 0 0 1 95.70866 128.2 Tm (Ml Anomaly) Tj T* ET
+BT 1 0 0 1 220.4331 128.2 Tm (-) Tj T* ET
+1 1 1 rg
+BT 1 0 0 1 319.6457 128.2 Tm (MEDIUM) Tj T* ET
+0 0 0 rg
+BT 1 0 0 1 387.6772 128.2 Tm (0.62) Tj T* ET
+BT 1 0 0 1 5 108.2 Tm (2026-04-24 11:54:57) Tj T* ET
+BT 1 0 0 1 95.70866 108.2 Tm (Ml Anomaly) Tj T* ET
+BT 1 0 0 1 220.4331 108.2 Tm (192.168.100.1) Tj T* ET
+1 1 1 rg
+BT 1 0 0 1 319.6457 108.2 Tm (MEDIUM) Tj T* ET
+0 0 0 rg
+BT 1 0 0 1 387.6772 108.2 Tm (0.61) Tj T* ET
+BT 1 0 0 1 5 88.2 Tm (2026-04-24 11:54:57) Tj T* ET
+BT 1 0 0 1 95.70866 88.2 Tm (Ml Anomaly) Tj T* ET
+BT 1 0 0 1 220.4331 88.2 Tm (52.110.18.6) Tj T* ET
+1 1 1 rg
+BT 1 0 0 1 319.6457 88.2 Tm (MEDIUM) Tj T* ET
+0 0 0 rg
+BT 1 0 0 1 387.6772 88.2 Tm (0.61) Tj T* ET
+BT 1 0 0 1 5 68.2 Tm (2026-04-24 11:54:57) Tj T* ET
+BT 1 0 0 1 95.70866 68.2 Tm (Ml Anomaly) Tj T* ET
+BT 1 0 0 1 220.4331 68.2 Tm (40.99.68.34) Tj T* ET
+1 1 1 rg
+BT 1 0 0 1 319.6457 68.2 Tm (MEDIUM) Tj T* ET
+0 0 0 rg
+BT 1 0 0 1 387.6772 68.2 Tm (0.61) Tj T* ET
+BT 1 0 0 1 5 48.2 Tm (2026-04-24 11:54:57) Tj T* ET
+BT 1 0 0 1 95.70866 48.2 Tm (Ml Anomaly) Tj T* ET
+BT 1 0 0 1 220.4331 48.2 Tm (142.251.155.119) Tj T* ET
+1 1 1 rg
+BT 1 0 0 1 319.6457 48.2 Tm (MEDIUM) Tj T* ET
+0 0 0 rg
+BT 1 0 0 1 387.6772 48.2 Tm (0.61) Tj T* ET
+BT 1 0 0 1 5 28.2 Tm (2026-04-24 11:55:22) Tj T* ET
+BT 1 0 0 1 95.70866 28.2 Tm (Ml Anomaly) Tj T* ET
+BT 1 0 0 1 220.4331 28.2 Tm (20.195.84.7) Tj T* ET
+1 1 1 rg
+BT 1 0 0 1 319.6457 28.2 Tm (MEDIUM) Tj T* ET
+0 0 0 rg
+BT 1 0 0 1 387.6772 28.2 Tm (0.61) Tj T* ET
+BT 1 0 0 1 5 8.2 Tm (2026-04-24 11:55:22) Tj T* ET
+BT 1 0 0 1 95.70866 8.2 Tm (Ml Anomaly) Tj T* ET
+BT 1 0 0 1 220.4331 8.2 Tm (142.250.202.238) Tj T* ET
+1 1 1 rg
+BT 1 0 0 1 319.6457 8.2 Tm (MEDIUM) Tj T* ET
+0 0 0 rg
+BT 1 0 0 1 387.6772 8.2 Tm (0.61) Tj T* ET
+q
+1 J
+1 j
+.780392 .835294 .878431 RG
+.4 w
+n 0 180 m 433.7008 180 l S
+n 0 160 m 0 180 l S
+n 0 0 m 0 160 l S
+n 433.7008 160 m 433.7008 180 l S
+n 433.7008 0 m 433.7008 160 l S
+n 0 0 m 433.7008 0 l S
+n 0 160 m 433.7008 160 l S
+n 90.70866 160 m 90.70866 180 l S
+n 215.4331 160 m 215.4331 180 l S
+n 314.6457 160 m 314.6457 180 l S
+n 382.6772 160 m 382.6772 180 l S
+n 0 140 m 433.7008 140 l S
+n 0 120 m 433.7008 120 l S
+n 0 100 m 433.7008 100 l S
+n 0 80 m 433.7008 80 l S
+n 0 60 m 433.7008 60 l S
+n 0 40 m 433.7008 40 l S
+n 0 20 m 433.7008 20 l S
+n 90.70866 0 m 90.70866 160 l S
+n 215.4331 0 m 215.4331 160 l S
+n 314.6457 0 m 314.6457 160 l S
+n 382.6772 0 m 382.6772 160 l S
+Q
+Q
+Q
+q
+1 0 0 1 51.35433 602.0315 cm
+Q
+q
+1 0 0 1 51.35433 576.0315 cm
+q
+.086275 .196078 .309804 rg
+BT 1 0 0 1 0 3 Tm /F2 13 Tf 16 TL (3. Evidence Manifest) Tj T* ET
+Q
+Q
+q
+1 0 0 1 77.95276 70.0315 cm
+q
+.086275 .196078 .309804 rg
+n 0 500 439.3701 -20 re f*
+1 1 1 rg
+n 0 480 439.3701 -20 re f*
+.933333 .960784 .972549 rg
+n 0 460 439.3701 -20 re f*
+1 1 1 rg
+n 0 440 439.3701 -20 re f*
+.933333 .960784 .972549 rg
+n 0 420 439.3701 -20 re f*
+1 1 1 rg
+n 0 400 439.3701 -20 re f*
+.933333 .960784 .972549 rg
+n 0 380 439.3701 -20 re f*
+1 1 1 rg
+n 0 360 439.3701 -20 re f*
+.933333 .960784 .972549 rg
+n 0 340 439.3701 -20 re f*
+1 1 1 rg
+n 0 320 439.3701 -20 re f*
+.933333 .960784 .972549 rg
+n 0 300 439.3701 -20 re f*
+1 1 1 rg
+n 0 280 439.3701 -20 re f*
+.933333 .960784 .972549 rg
+n 0 260 439.3701 -20 re f*
+1 1 1 rg
+n 0 240 439.3701 -20 re f*
+.933333 .960784 .972549 rg
+n 0 220 439.3701 -20 re f*
+1 1 1 rg
+n 0 200 439.3701 -20 re f*
+.933333 .960784 .972549 rg
+n 0 180 439.3701 -20 re f*
+1 1 1 rg
+n 0 160 439.3701 -20 re f*
+.933333 .960784 .972549 rg
+n 0 140 439.3701 -20 re f*
+1 1 1 rg
+n 0 120 439.3701 -20 re f*
+.933333 .960784 .972549 rg
+n 0 100 439.3701 -20 re f*
+1 1 1 rg
+n 0 80 439.3701 -20 re f*
+.933333 .960784 .972549 rg
+n 0 60 439.3701 -20 re f*
+1 1 1 rg
+n 0 40 439.3701 -20 re f*
+.933333 .960784 .972549 rg
+n 0 20 439.3701 -20 re f*
+1 1 1 rg
+BT /F2 8.5 Tf 12 TL ET
+BT 1 0 0 1 5 487.5 Tm (Evidence ID) Tj T* ET
+BT 1 0 0 1 129.7244 487.5 Tm (Type) Tj T* ET
+BT 1 0 0 1 214.7638 487.5 Tm (SHA-256 \(first 24\)) Tj T* ET
+BT 1 0 0 1 356.4961 487.5 Tm (Collected At) Tj T* ET
+0 0 0 rg
+BT /F1 7.8 Tf 12 TL ET
+BT 1 0 0 1 5 468.2 Tm (7916a8ce-c9fc-4...) Tj T* ET
+BT 1 0 0 1 129.7244 468.2 Tm (packet_log) Tj T* ET
+BT 1 0 0 1 214.7638 468.2 Tm (5cc9dae0532c232e56bc71f5...) Tj T* ET
+BT 1 0 0 1 356.4961 468.2 Tm (2026-04-24 11:58:08) Tj T* ET
+BT 1 0 0 1 5 448.2 Tm (942cf7a0-bea3-4...) Tj T* ET
+BT 1 0 0 1 129.7244 448.2 Tm (alert_snapshot) Tj T* ET
+BT 1 0 0 1 214.7638 448.2 Tm (a577f74a3e0b8a9ed3526f68...) Tj T* ET
+BT 1 0 0 1 356.4961 448.2 Tm (2026-04-24 11:58:08) Tj T* ET
+BT 1 0 0 1 5 428.2 Tm (604ff70e-38e4-4...) Tj T* ET
+BT 1 0 0 1 129.7244 428.2 Tm (packet_log) Tj T* ET
+BT 1 0 0 1 214.7638 428.2 Tm (65124ac364580e503ae65bc3...) Tj T* ET
+BT 1 0 0 1 356.4961 428.2 Tm (2026-04-24 11:57:50) Tj T* ET
+BT 1 0 0 1 5 408.2 Tm (2f9d965d-b481-4...) Tj T* ET
+BT 1 0 0 1 129.7244 408.2 Tm (alert_snapshot) Tj T* ET
+BT 1 0 0 1 214.7638 408.2 Tm (99a39e7665565831a8d23e00...) Tj T* ET
+BT 1 0 0 1 356.4961 408.2 Tm (2026-04-24 11:57:50) Tj T* ET
+BT 1 0 0 1 5 388.2 Tm (bbb73f44-0774-4...) Tj T* ET
+BT 1 0 0 1 129.7244 388.2 Tm (packet_log) Tj T* ET
+BT 1 0 0 1 214.7638 388.2 Tm (39fee11f5f3ab4c920e3b62d...) Tj T* ET
+BT 1 0 0 1 356.4961 388.2 Tm (2026-04-24 11:57:33) Tj T* ET
+BT 1 0 0 1 5 368.2 Tm (098e5f7f-4da9-4...) Tj T* ET
+BT 1 0 0 1 129.7244 368.2 Tm (alert_snapshot) Tj T* ET
+BT 1 0 0 1 214.7638 368.2 Tm (d1bddcbd5fa35f8a132ed084...) Tj T* ET
+BT 1 0 0 1 356.4961 368.2 Tm (2026-04-24 11:57:33) Tj T* ET
+BT 1 0 0 1 5 348.2 Tm (59af28c8-6743-4...) Tj T* ET
+BT 1 0 0 1 129.7244 348.2 Tm (packet_log) Tj T* ET
+BT 1 0 0 1 214.7638 348.2 Tm (c366ff4a48c9e4292c6c5888...) Tj T* ET
+BT 1 0 0 1 356.4961 348.2 Tm (2026-04-24 11:57:13) Tj T* ET
+BT 1 0 0 1 5 328.2 Tm (57f653da-5df8-4...) Tj T* ET
+BT 1 0 0 1 129.7244 328.2 Tm (alert_snapshot) Tj T* ET
+BT 1 0 0 1 214.7638 328.2 Tm (5bf5873ceafc226c853a6284...) Tj T* ET
+BT 1 0 0 1 356.4961 328.2 Tm (2026-04-24 11:57:13) Tj T* ET
+BT 1 0 0 1 5 308.2 Tm (b2b82baa-b4df-4...) Tj T* ET
+BT 1 0 0 1 129.7244 308.2 Tm (packet_log) Tj T* ET
+BT 1 0 0 1 214.7638 308.2 Tm (23205d2ed1d0d8063ccb3eab...) Tj T* ET
+BT 1 0 0 1 356.4961 308.2 Tm (2026-04-24 11:56:48) Tj T* ET
+BT 1 0 0 1 5 288.2 Tm (1f50a7c3-d386-4...) Tj T* ET
+BT 1 0 0 1 129.7244 288.2 Tm (alert_snapshot) Tj T* ET
+BT 1 0 0 1 214.7638 288.2 Tm (df58cbebdc273d559719f745...) Tj T* ET
+BT 1 0 0 1 356.4961 288.2 Tm (2026-04-24 11:56:48) Tj T* ET
+BT 1 0 0 1 5 268.2 Tm (f79052de-7f5a-4...) Tj T* ET
+BT 1 0 0 1 129.7244 268.2 Tm (packet_log) Tj T* ET
+BT 1 0 0 1 214.7638 268.2 Tm (364ab0cc79c36f48978cfa11...) Tj T* ET
+BT 1 0 0 1 356.4961 268.2 Tm (2026-04-24 11:56:26) Tj T* ET
+BT 1 0 0 1 5 248.2 Tm (ec9ea338-b3d9-4...) Tj T* ET
+BT 1 0 0 1 129.7244 248.2 Tm (alert_snapshot) Tj T* ET
+BT 1 0 0 1 214.7638 248.2 Tm (97f472e1f3929f760d393dd4...) Tj T* ET
+BT 1 0 0 1 356.4961 248.2 Tm (2026-04-24 11:56:26) Tj T* ET
+BT 1 0 0 1 5 228.2 Tm (3670bded-7a81-4...) Tj T* ET
+BT 1 0 0 1 129.7244 228.2 Tm (packet_log) Tj T* ET
+BT 1 0 0 1 214.7638 228.2 Tm (18e68fe1429ad5c6101bdbe8...) Tj T* ET
+BT 1 0 0 1 356.4961 228.2 Tm (2026-04-24 11:55:22) Tj T* ET
+BT 1 0 0 1 5 208.2 Tm (38eb1ac8-0b8b-4...) Tj T* ET
+BT 1 0 0 1 129.7244 208.2 Tm (alert_snapshot) Tj T* ET
+BT 1 0 0 1 214.7638 208.2 Tm (5b3d0140ffb7069c58bfeea6...) Tj T* ET
+BT 1 0 0 1 356.4961 208.2 Tm (2026-04-24 11:55:22) Tj T* ET
+BT 1 0 0 1 5 188.2 Tm (46f7c36f-d417-4...) Tj T* ET
+BT 1 0 0 1 129.7244 188.2 Tm (packet_log) Tj T* ET
+BT 1 0 0 1 214.7638 188.2 Tm (a1a243b149c315eac75112f4...) Tj T* ET
+BT 1 0 0 1 356.4961 188.2 Tm (2026-04-24 11:54:58) Tj T* ET
+BT 1 0 0 1 5 168.2 Tm (767deecf-cc0f-4...) Tj T* ET
+BT 1 0 0 1 129.7244 168.2 Tm (alert_snapshot) Tj T* ET
+BT 1 0 0 1 214.7638 168.2 Tm (a76b7d601e6a730633a158a4...) Tj T* ET
+BT 1 0 0 1 356.4961 168.2 Tm (2026-04-24 11:54:58) Tj T* ET
+BT 1 0 0 1 5 148.2 Tm (dfc8b6ab-d523-4...) Tj T* ET
+BT 1 0 0 1 129.7244 148.2 Tm (packet_log) Tj T* ET
+BT 1 0 0 1 214.7638 148.2 Tm (7143ae7c7b49f56fe8dc04ef...) Tj T* ET
+BT 1 0 0 1 356.4961 148.2 Tm (2026-04-24 11:54:36) Tj T* ET
+BT 1 0 0 1 5 128.2 Tm (ead7163c-f1a0-4...) Tj T* ET
+BT 1 0 0 1 129.7244 128.2 Tm (alert_snapshot) Tj T* ET
+BT 1 0 0 1 214.7638 128.2 Tm (e8f4828d597eaf7463f2b00d...) Tj T* ET
+BT 1 0 0 1 356.4961 128.2 Tm (2026-04-24 11:54:36) Tj T* ET
+BT 1 0 0 1 5 108.2 Tm (8ca8c7e3-1c85-4...) Tj T* ET
+BT 1 0 0 1 129.7244 108.2 Tm (packet_log) Tj T* ET
+BT 1 0 0 1 214.7638 108.2 Tm (66c9dac5fec97bdabfa84867...) Tj T* ET
+BT 1 0 0 1 356.4961 108.2 Tm (2026-04-24 11:54:14) Tj T* ET
+BT 1 0 0 1 5 88.2 Tm (25e5e742-3d45-4...) Tj T* ET
+BT 1 0 0 1 129.7244 88.2 Tm (alert_snapshot) Tj T* ET
+BT 1 0 0 1 214.7638 88.2 Tm (2d5e2bfc870988c7c9f80896...) Tj T* ET
+BT 1 0 0 1 356.4961 88.2 Tm (2026-04-24 11:54:14) Tj T* ET
+BT 1 0 0 1 5 68.2 Tm (5dab6f79-6fb9-4...) Tj T* ET
+BT 1 0 0 1 129.7244 68.2 Tm (packet_log) Tj T* ET
+BT 1 0 0 1 214.7638 68.2 Tm (fe73e2cfb85202f68b989150...) Tj T* ET
+BT 1 0 0 1 356.4961 68.2 Tm (2026-04-24 11:52:44) Tj T* ET
+BT 1 0 0 1 5 48.2 Tm (a8a54f16-eeb0-4...) Tj T* ET
+BT 1 0 0 1 129.7244 48.2 Tm (alert_snapshot) Tj T* ET
+BT 1 0 0 1 214.7638 48.2 Tm (415d8e93553031f1e6281f9c...) Tj T* ET
+BT 1 0 0 1 356.4961 48.2 Tm (2026-04-24 11:52:44) Tj T* ET
+BT 1 0 0 1 5 28.2 Tm (b596c21c-3783-4...) Tj T* ET
+BT 1 0 0 1 129.7244 28.2 Tm (packet_log) Tj T* ET
+BT 1 0 0 1 214.7638 28.2 Tm (b5af4c2b48b7a84eb032f71d...) Tj T* ET
+BT 1 0 0 1 356.4961 28.2 Tm (2026-04-24 11:52:00) Tj T* ET
+BT 1 0 0 1 5 8.2 Tm (70097aa6-dbc9-4...) Tj T* ET
+BT 1 0 0 1 129.7244 8.2 Tm (alert_snapshot) Tj T* ET
+BT 1 0 0 1 214.7638 8.2 Tm (e8c0c4942053051e586ff6a8...) Tj T* ET
+BT 1 0 0 1 356.4961 8.2 Tm (2026-04-24 11:52:00) Tj T* ET
+q
+1 J
+1 j
+.780392 .835294 .878431 RG
+.4 w
+n 0 500 m 439.3701 500 l S
+n 0 0 m 0 500 l S
+n 439.3701 0 m 439.3701 500 l S
+n 0 0 m 439.3701 0 l S
+n 0 480 m 439.3701 480 l S
+n 0 460 m 439.3701 460 l S
+n 0 440 m 439.3701 440 l S
+n 0 420 m 439.3701 420 l S
+n 0 400 m 439.3701 400 l S
+n 0 380 m 439.3701 380 l S
+n 0 360 m 439.3701 360 l S
+n 0 340 m 439.3701 340 l S
+n 0 320 m 439.3701 320 l S
+n 0 300 m 439.3701 300 l S
+n 0 280 m 439.3701 280 l S
+n 0 260 m 439.3701 260 l S
+n 0 240 m 439.3701 240 l S
+n 0 220 m 439.3701 220 l S
+n 0 200 m 439.3701 200 l S
+n 0 180 m 439.3701 180 l S
+n 0 160 m 439.3701 160 l S
+n 0 140 m 439.3701 140 l S
+n 0 120 m 439.3701 120 l S
+n 0 100 m 439.3701 100 l S
+n 0 80 m 439.3701 80 l S
+n 0 60 m 439.3701 60 l S
+n 0 40 m 439.3701 40 l S
+n 0 20 m 439.3701 20 l S
+n 124.7244 0 m 124.7244 500 l S
+n 209.7638 0 m 209.7638 500 l S
+n 351.4961 0 m 351.4961 500 l S
+Q
+Q
+Q
+ 
+endstream
+endobj
+14 0 obj
+<<
+/Length 12591
+>>
+stream
+1 0 0 1 0 0 cm  BT /F1 12 Tf 14.4 TL ET
+q
+1 0 0 1 77.95276 750.5354 cm
+q
+.086275 .196078 .309804 rg
+n 0 40 439.3701 -20 re f*
+1 1 1 rg
+n 0 20 439.3701 -20 re f*
+1 1 1 rg
+BT /F2 8.5 Tf 12 TL ET
+BT 1 0 0 1 5 27.5 Tm (Evidence ID) Tj T* ET
+BT 1 0 0 1 129.7244 27.5 Tm (Type) Tj T* ET
+BT 1 0 0 1 214.7638 27.5 Tm (SHA-256 \(first 24\)) Tj T* ET
+BT 1 0 0 1 356.4961 27.5 Tm (Collected At) Tj T* ET
+0 0 0 rg
+BT /F1 7.8 Tf 12 TL ET
+BT 1 0 0 1 5 8.2 Tm (1b2e8248-ef29-4...) Tj T* ET
+BT 1 0 0 1 129.7244 8.2 Tm (packet_log) Tj T* ET
+BT 1 0 0 1 214.7638 8.2 Tm (b44f553b6bc4a10b54510beb...) Tj T* ET
+BT 1 0 0 1 356.4961 8.2 Tm (2026-04-24 11:50:19) Tj T* ET
+q
+1 J
+1 j
+.780392 .835294 .878431 RG
+.4 w
+n 0 40 m 439.3701 40 l S
+n 0 20 m 0 40 l S
+n 0 0 m 0 20 l S
+n 439.3701 20 m 439.3701 40 l S
+n 439.3701 0 m 439.3701 20 l S
+n 0 0 m 439.3701 0 l S
+n 0 20 m 439.3701 20 l S
+n 124.7244 20 m 124.7244 40 l S
+n 209.7638 20 m 209.7638 40 l S
+n 351.4961 20 m 351.4961 40 l S
+n 124.7244 0 m 124.7244 20 l S
+n 209.7638 0 m 209.7638 20 l S
+n 351.4961 0 m 351.4961 20 l S
+Q
+Q
+Q
+q
+1 0 0 1 51.35433 742.0315 cm
+Q
+q
+1 0 0 1 51.35433 716.0315 cm
+q
+.086275 .196078 .309804 rg
+BT 1 0 0 1 0 3 Tm /F2 13 Tf 16 TL (4. Chain of Custody Log) Tj T* ET
+Q
+Q
+q
+1 0 0 1 51.35433 686.0315 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 15 Tm /F1 9 Tf 12 TL (Each custody entry is stored as an append-only record. The platform prevents updates and deletes at the ORM level so the) Tj T* (audit trail remains tamper-evident.) Tj T* ET
+Q
+Q
+q
+1 0 0 1 60.94488 63.0315 cm
+q
+.086275 .196078 .309804 rg
+n 0 620 473.3858 -20 re f*
+1 1 1 rg
+n 0 600 473.3858 -20 re f*
+.933333 .960784 .972549 rg
+n 0 580 473.3858 -20 re f*
+1 1 1 rg
+n 0 560 473.3858 -20 re f*
+.933333 .960784 .972549 rg
+n 0 540 473.3858 -20 re f*
+1 1 1 rg
+n 0 520 473.3858 -20 re f*
+.933333 .960784 .972549 rg
+n 0 500 473.3858 -20 re f*
+1 1 1 rg
+n 0 480 473.3858 -20 re f*
+.933333 .960784 .972549 rg
+n 0 460 473.3858 -20 re f*
+1 1 1 rg
+n 0 440 473.3858 -20 re f*
+.933333 .960784 .972549 rg
+n 0 420 473.3858 -20 re f*
+1 1 1 rg
+n 0 400 473.3858 -20 re f*
+.933333 .960784 .972549 rg
+n 0 380 473.3858 -20 re f*
+1 1 1 rg
+n 0 360 473.3858 -20 re f*
+.933333 .960784 .972549 rg
+n 0 340 473.3858 -20 re f*
+1 1 1 rg
+n 0 320 473.3858 -20 re f*
+.933333 .960784 .972549 rg
+n 0 300 473.3858 -20 re f*
+1 1 1 rg
+n 0 280 473.3858 -20 re f*
+.933333 .960784 .972549 rg
+n 0 260 473.3858 -20 re f*
+1 1 1 rg
+n 0 240 473.3858 -20 re f*
+.933333 .960784 .972549 rg
+n 0 220 473.3858 -20 re f*
+1 1 1 rg
+n 0 200 473.3858 -20 re f*
+.933333 .960784 .972549 rg
+n 0 180 473.3858 -20 re f*
+1 1 1 rg
+n 0 160 473.3858 -20 re f*
+.933333 .960784 .972549 rg
+n 0 140 473.3858 -20 re f*
+1 1 1 rg
+n 0 120 473.3858 -20 re f*
+.933333 .960784 .972549 rg
+n 0 100 473.3858 -20 re f*
+1 1 1 rg
+n 0 80 473.3858 -20 re f*
+.933333 .960784 .972549 rg
+n 0 60 473.3858 -20 re f*
+1 1 1 rg
+n 0 40 473.3858 -20 re f*
+.933333 .960784 .972549 rg
+n 0 20 473.3858 -20 re f*
+1 1 1 rg
+BT /F2 8.5 Tf 12 TL ET
+BT 1 0 0 1 5 607.5 Tm (Evidence ID) Tj T* ET
+BT 1 0 0 1 104.2126 607.5 Tm (Action) Tj T* ET
+BT 1 0 0 1 177.9134 607.5 Tm (Performed By) Tj T* ET
+BT 1 0 0 1 257.2835 607.5 Tm (Reason) Tj T* ET
+BT 1 0 0 1 399.0157 607.5 Tm (Timestamp) Tj T* ET
+0 0 0 rg
+BT /F1 7.8 Tf 12 TL ET
+BT 1 0 0 1 5 588.2 Tm (7916a8ce-c9fc...) Tj T* ET
+BT 1 0 0 1 104.2126 588.2 Tm (COLLECTED) Tj T* ET
+BT 1 0 0 1 177.9134 588.2 Tm (system) Tj T* ET
+BT 1 0 0 1 257.2835 588.2 Tm (200 packets captured at time of detec...) Tj T* ET
+BT 1 0 0 1 399.0157 588.2 Tm (2026-04-24 11:58:08) Tj T* ET
+BT 1 0 0 1 5 568.2 Tm (7916a8ce-c9fc...) Tj T* ET
+BT 1 0 0 1 104.2126 568.2 Tm (ACCESSED) Tj T* ET
+BT 1 0 0 1 177.9134 568.2 Tm (system) Tj T* ET
+BT 1 0 0 1 257.2835 568.2 Tm (Chain of custody log reviewed) Tj T* ET
+BT 1 0 0 1 399.0157 568.2 Tm (2026-04-24 11:58:21) Tj T* ET
+BT 1 0 0 1 5 548.2 Tm (942cf7a0-bea3...) Tj T* ET
+BT 1 0 0 1 104.2126 548.2 Tm (COLLECTED) Tj T* ET
+BT 1 0 0 1 177.9134 548.2 Tm (system) Tj T* ET
+BT 1 0 0 1 257.2835 548.2 Tm (1 alert\(s\) captured) Tj T* ET
+BT 1 0 0 1 399.0157 548.2 Tm (2026-04-24 11:58:08) Tj T* ET
+BT 1 0 0 1 5 528.2 Tm (942cf7a0-bea3...) Tj T* ET
+BT 1 0 0 1 104.2126 528.2 Tm (ACCESSED) Tj T* ET
+BT 1 0 0 1 177.9134 528.2 Tm (system) Tj T* ET
+BT 1 0 0 1 257.2835 528.2 Tm (Chain of custody log reviewed) Tj T* ET
+BT 1 0 0 1 399.0157 528.2 Tm (2026-04-24 11:58:21) Tj T* ET
+BT 1 0 0 1 5 508.2 Tm (604ff70e-38e4...) Tj T* ET
+BT 1 0 0 1 104.2126 508.2 Tm (COLLECTED) Tj T* ET
+BT 1 0 0 1 177.9134 508.2 Tm (system) Tj T* ET
+BT 1 0 0 1 257.2835 508.2 Tm (200 packets captured at time of detec...) Tj T* ET
+BT 1 0 0 1 399.0157 508.2 Tm (2026-04-24 11:57:50) Tj T* ET
+BT 1 0 0 1 5 488.2 Tm (604ff70e-38e4...) Tj T* ET
+BT 1 0 0 1 104.2126 488.2 Tm (ACCESSED) Tj T* ET
+BT 1 0 0 1 177.9134 488.2 Tm (system) Tj T* ET
+BT 1 0 0 1 257.2835 488.2 Tm (Chain of custody log reviewed) Tj T* ET
+BT 1 0 0 1 399.0157 488.2 Tm (2026-04-24 11:58:21) Tj T* ET
+BT 1 0 0 1 5 468.2 Tm (2f9d965d-b481...) Tj T* ET
+BT 1 0 0 1 104.2126 468.2 Tm (COLLECTED) Tj T* ET
+BT 1 0 0 1 177.9134 468.2 Tm (system) Tj T* ET
+BT 1 0 0 1 257.2835 468.2 Tm (1 alert\(s\) captured) Tj T* ET
+BT 1 0 0 1 399.0157 468.2 Tm (2026-04-24 11:57:50) Tj T* ET
+BT 1 0 0 1 5 448.2 Tm (2f9d965d-b481...) Tj T* ET
+BT 1 0 0 1 104.2126 448.2 Tm (ACCESSED) Tj T* ET
+BT 1 0 0 1 177.9134 448.2 Tm (system) Tj T* ET
+BT 1 0 0 1 257.2835 448.2 Tm (Chain of custody log reviewed) Tj T* ET
+BT 1 0 0 1 399.0157 448.2 Tm (2026-04-24 11:58:21) Tj T* ET
+BT 1 0 0 1 5 428.2 Tm (bbb73f44-0774...) Tj T* ET
+BT 1 0 0 1 104.2126 428.2 Tm (COLLECTED) Tj T* ET
+BT 1 0 0 1 177.9134 428.2 Tm (system) Tj T* ET
+BT 1 0 0 1 257.2835 428.2 Tm (200 packets captured at time of detec...) Tj T* ET
+BT 1 0 0 1 399.0157 428.2 Tm (2026-04-24 11:57:33) Tj T* ET
+BT 1 0 0 1 5 408.2 Tm (bbb73f44-0774...) Tj T* ET
+BT 1 0 0 1 104.2126 408.2 Tm (ACCESSED) Tj T* ET
+BT 1 0 0 1 177.9134 408.2 Tm (system) Tj T* ET
+BT 1 0 0 1 257.2835 408.2 Tm (Chain of custody log reviewed) Tj T* ET
+BT 1 0 0 1 399.0157 408.2 Tm (2026-04-24 11:58:21) Tj T* ET
+BT 1 0 0 1 5 388.2 Tm (098e5f7f-4da9...) Tj T* ET
+BT 1 0 0 1 104.2126 388.2 Tm (COLLECTED) Tj T* ET
+BT 1 0 0 1 177.9134 388.2 Tm (system) Tj T* ET
+BT 1 0 0 1 257.2835 388.2 Tm (3 alert\(s\) captured) Tj T* ET
+BT 1 0 0 1 399.0157 388.2 Tm (2026-04-24 11:57:33) Tj T* ET
+BT 1 0 0 1 5 368.2 Tm (098e5f7f-4da9...) Tj T* ET
+BT 1 0 0 1 104.2126 368.2 Tm (ACCESSED) Tj T* ET
+BT 1 0 0 1 177.9134 368.2 Tm (system) Tj T* ET
+BT 1 0 0 1 257.2835 368.2 Tm (Chain of custody log reviewed) Tj T* ET
+BT 1 0 0 1 399.0157 368.2 Tm (2026-04-24 11:58:21) Tj T* ET
+BT 1 0 0 1 5 348.2 Tm (59af28c8-6743...) Tj T* ET
+BT 1 0 0 1 104.2126 348.2 Tm (COLLECTED) Tj T* ET
+BT 1 0 0 1 177.9134 348.2 Tm (system) Tj T* ET
+BT 1 0 0 1 257.2835 348.2 Tm (188 packets captured at time of detec...) Tj T* ET
+BT 1 0 0 1 399.0157 348.2 Tm (2026-04-24 11:57:13) Tj T* ET
+BT 1 0 0 1 5 328.2 Tm (59af28c8-6743...) Tj T* ET
+BT 1 0 0 1 104.2126 328.2 Tm (ACCESSED) Tj T* ET
+BT 1 0 0 1 177.9134 328.2 Tm (system) Tj T* ET
+BT 1 0 0 1 257.2835 328.2 Tm (Chain of custody log reviewed) Tj T* ET
+BT 1 0 0 1 399.0157 328.2 Tm (2026-04-24 11:58:21) Tj T* ET
+BT 1 0 0 1 5 308.2 Tm (57f653da-5df8...) Tj T* ET
+BT 1 0 0 1 104.2126 308.2 Tm (COLLECTED) Tj T* ET
+BT 1 0 0 1 177.9134 308.2 Tm (system) Tj T* ET
+BT 1 0 0 1 257.2835 308.2 Tm (1 alert\(s\) captured) Tj T* ET
+BT 1 0 0 1 399.0157 308.2 Tm (2026-04-24 11:57:13) Tj T* ET
+BT 1 0 0 1 5 288.2 Tm (57f653da-5df8...) Tj T* ET
+BT 1 0 0 1 104.2126 288.2 Tm (ACCESSED) Tj T* ET
+BT 1 0 0 1 177.9134 288.2 Tm (system) Tj T* ET
+BT 1 0 0 1 257.2835 288.2 Tm (Chain of custody log reviewed) Tj T* ET
+BT 1 0 0 1 399.0157 288.2 Tm (2026-04-24 11:58:21) Tj T* ET
+BT 1 0 0 1 5 268.2 Tm (b2b82baa-b4df...) Tj T* ET
+BT 1 0 0 1 104.2126 268.2 Tm (COLLECTED) Tj T* ET
+BT 1 0 0 1 177.9134 268.2 Tm (system) Tj T* ET
+BT 1 0 0 1 257.2835 268.2 Tm (200 packets captured at time of detec...) Tj T* ET
+BT 1 0 0 1 399.0157 268.2 Tm (2026-04-24 11:56:48) Tj T* ET
+BT 1 0 0 1 5 248.2 Tm (b2b82baa-b4df...) Tj T* ET
+BT 1 0 0 1 104.2126 248.2 Tm (ACCESSED) Tj T* ET
+BT 1 0 0 1 177.9134 248.2 Tm (system) Tj T* ET
+BT 1 0 0 1 257.2835 248.2 Tm (Chain of custody log reviewed) Tj T* ET
+BT 1 0 0 1 399.0157 248.2 Tm (2026-04-24 11:58:21) Tj T* ET
+BT 1 0 0 1 5 228.2 Tm (1f50a7c3-d386...) Tj T* ET
+BT 1 0 0 1 104.2126 228.2 Tm (COLLECTED) Tj T* ET
+BT 1 0 0 1 177.9134 228.2 Tm (system) Tj T* ET
+BT 1 0 0 1 257.2835 228.2 Tm (2 alert\(s\) captured) Tj T* ET
+BT 1 0 0 1 399.0157 228.2 Tm (2026-04-24 11:56:48) Tj T* ET
+BT 1 0 0 1 5 208.2 Tm (1f50a7c3-d386...) Tj T* ET
+BT 1 0 0 1 104.2126 208.2 Tm (ACCESSED) Tj T* ET
+BT 1 0 0 1 177.9134 208.2 Tm (system) Tj T* ET
+BT 1 0 0 1 257.2835 208.2 Tm (Chain of custody log reviewed) Tj T* ET
+BT 1 0 0 1 399.0157 208.2 Tm (2026-04-24 11:58:21) Tj T* ET
+BT 1 0 0 1 5 188.2 Tm (f79052de-7f5a...) Tj T* ET
+BT 1 0 0 1 104.2126 188.2 Tm (COLLECTED) Tj T* ET
+BT 1 0 0 1 177.9134 188.2 Tm (system) Tj T* ET
+BT 1 0 0 1 257.2835 188.2 Tm (200 packets captured at time of detec...) Tj T* ET
+BT 1 0 0 1 399.0157 188.2 Tm (2026-04-24 11:56:26) Tj T* ET
+BT 1 0 0 1 5 168.2 Tm (f79052de-7f5a...) Tj T* ET
+BT 1 0 0 1 104.2126 168.2 Tm (ACCESSED) Tj T* ET
+BT 1 0 0 1 177.9134 168.2 Tm (system) Tj T* ET
+BT 1 0 0 1 257.2835 168.2 Tm (Chain of custody log reviewed) Tj T* ET
+BT 1 0 0 1 399.0157 168.2 Tm (2026-04-24 11:58:21) Tj T* ET
+BT 1 0 0 1 5 148.2 Tm (ec9ea338-b3d9...) Tj T* ET
+BT 1 0 0 1 104.2126 148.2 Tm (COLLECTED) Tj T* ET
+BT 1 0 0 1 177.9134 148.2 Tm (system) Tj T* ET
+BT 1 0 0 1 257.2835 148.2 Tm (1 alert\(s\) captured) Tj T* ET
+BT 1 0 0 1 399.0157 148.2 Tm (2026-04-24 11:56:26) Tj T* ET
+BT 1 0 0 1 5 128.2 Tm (ec9ea338-b3d9...) Tj T* ET
+BT 1 0 0 1 104.2126 128.2 Tm (ACCESSED) Tj T* ET
+BT 1 0 0 1 177.9134 128.2 Tm (system) Tj T* ET
+BT 1 0 0 1 257.2835 128.2 Tm (Chain of custody log reviewed) Tj T* ET
+BT 1 0 0 1 399.0157 128.2 Tm (2026-04-24 11:58:21) Tj T* ET
+BT 1 0 0 1 5 108.2 Tm (3670bded-7a81...) Tj T* ET
+BT 1 0 0 1 104.2126 108.2 Tm (COLLECTED) Tj T* ET
+BT 1 0 0 1 177.9134 108.2 Tm (system) Tj T* ET
+BT 1 0 0 1 257.2835 108.2 Tm (200 packets captured at time of detec...) Tj T* ET
+BT 1 0 0 1 399.0157 108.2 Tm (2026-04-24 11:55:22) Tj T* ET
+BT 1 0 0 1 5 88.2 Tm (3670bded-7a81...) Tj T* ET
+BT 1 0 0 1 104.2126 88.2 Tm (ACCESSED) Tj T* ET
+BT 1 0 0 1 177.9134 88.2 Tm (system) Tj T* ET
+BT 1 0 0 1 257.2835 88.2 Tm (Chain of custody log reviewed) Tj T* ET
+BT 1 0 0 1 399.0157 88.2 Tm (2026-04-24 11:58:21) Tj T* ET
+BT 1 0 0 1 5 68.2 Tm (38eb1ac8-0b8b...) Tj T* ET
+BT 1 0 0 1 104.2126 68.2 Tm (COLLECTED) Tj T* ET
+BT 1 0 0 1 177.9134 68.2 Tm (system) Tj T* ET
+BT 1 0 0 1 257.2835 68.2 Tm (3 alert\(s\) captured) Tj T* ET
+BT 1 0 0 1 399.0157 68.2 Tm (2026-04-24 11:55:22) Tj T* ET
+BT 1 0 0 1 5 48.2 Tm (38eb1ac8-0b8b...) Tj T* ET
+BT 1 0 0 1 104.2126 48.2 Tm (ACCESSED) Tj T* ET
+BT 1 0 0 1 177.9134 48.2 Tm (system) Tj T* ET
+BT 1 0 0 1 257.2835 48.2 Tm (Chain of custody log reviewed) Tj T* ET
+BT 1 0 0 1 399.0157 48.2 Tm (2026-04-24 11:58:21) Tj T* ET
+BT 1 0 0 1 5 28.2 Tm (46f7c36f-d417...) Tj T* ET
+BT 1 0 0 1 104.2126 28.2 Tm (COLLECTED) Tj T* ET
+BT 1 0 0 1 177.9134 28.2 Tm (system) Tj T* ET
+BT 1 0 0 1 257.2835 28.2 Tm (200 packets captured at time of detec...) Tj T* ET
+BT 1 0 0 1 399.0157 28.2 Tm (2026-04-24 11:54:58) Tj T* ET
+BT 1 0 0 1 5 8.2 Tm (46f7c36f-d417...) Tj T* ET
+BT 1 0 0 1 104.2126 8.2 Tm (ACCESSED) Tj T* ET
+BT 1 0 0 1 177.9134 8.2 Tm (system) Tj T* ET
+BT 1 0 0 1 257.2835 8.2 Tm (Chain of custody log reviewed) Tj T* ET
+BT 1 0 0 1 399.0157 8.2 Tm (2026-04-24 11:58:21) Tj T* ET
+q
+1 J
+1 j
+.780392 .835294 .878431 RG
+.4 w
+n 0 620 m 473.3858 620 l S
+n 0 0 m 0 620 l S
+n 473.3858 0 m 473.3858 620 l S
+n 0 0 m 473.3858 0 l S
+n 0 600 m 473.3858 600 l S
+n 0 580 m 473.3858 580 l S
+n 0 560 m 473.3858 560 l S
+n 0 540 m 473.3858 540 l S
+n 0 520 m 473.3858 520 l S
+n 0 500 m 473.3858 500 l S
+n 0 480 m 473.3858 480 l S
+n 0 460 m 473.3858 460 l S
+n 0 440 m 473.3858 440 l S
+n 0 420 m 473.3858 420 l S
+n 0 400 m 473.3858 400 l S
+n 0 380 m 473.3858 380 l S
+n 0 360 m 473.3858 360 l S
+n 0 340 m 473.3858 340 l S
+n 0 320 m 473.3858 320 l S
+n 0 300 m 473.3858 300 l S
+n 0 280 m 473.3858 280 l S
+n 0 260 m 473.3858 260 l S
+n 0 240 m 473.3858 240 l S
+n 0 220 m 473.3858 220 l S
+n 0 200 m 473.3858 200 l S
+n 0 180 m 473.3858 180 l S
+n 0 160 m 473.3858 160 l S
+n 0 140 m 473.3858 140 l S
+n 0 120 m 473.3858 120 l S
+n 0 100 m 473.3858 100 l S
+n 0 80 m 473.3858 80 l S
+n 0 60 m 473.3858 60 l S
+n 0 40 m 473.3858 40 l S
+n 0 20 m 473.3858 20 l S
+n 99.2126 0 m 99.2126 620 l S
+n 172.9134 0 m 172.9134 620 l S
+n 252.2835 0 m 252.2835 620 l S
+n 394.0157 0 m 394.0157 620 l S
+Q
+Q
+Q
+ 
+endstream
+endobj
+15 0 obj
+<<
+/Length 4371
+>>
+stream
+1 0 0 1 0 0 cm  BT /F1 12 Tf 14.4 TL ET
+q
+1 0 0 1 60.94488 570.5354 cm
+q
+.086275 .196078 .309804 rg
+n 0 220 473.3858 -20 re f*
+1 1 1 rg
+n 0 200 473.3858 -20 re f*
+.933333 .960784 .972549 rg
+n 0 180 473.3858 -20 re f*
+1 1 1 rg
+n 0 160 473.3858 -20 re f*
+.933333 .960784 .972549 rg
+n 0 140 473.3858 -20 re f*
+1 1 1 rg
+n 0 120 473.3858 -20 re f*
+.933333 .960784 .972549 rg
+n 0 100 473.3858 -20 re f*
+1 1 1 rg
+n 0 80 473.3858 -20 re f*
+.933333 .960784 .972549 rg
+n 0 60 473.3858 -20 re f*
+1 1 1 rg
+n 0 40 473.3858 -20 re f*
+.933333 .960784 .972549 rg
+n 0 20 473.3858 -20 re f*
+1 1 1 rg
+BT /F2 8.5 Tf 12 TL ET
+BT 1 0 0 1 5 207.5 Tm (Evidence ID) Tj T* ET
+BT 1 0 0 1 104.2126 207.5 Tm (Action) Tj T* ET
+BT 1 0 0 1 177.9134 207.5 Tm (Performed By) Tj T* ET
+BT 1 0 0 1 257.2835 207.5 Tm (Reason) Tj T* ET
+BT 1 0 0 1 399.0157 207.5 Tm (Timestamp) Tj T* ET
+0 0 0 rg
+BT /F1 7.8 Tf 12 TL ET
+BT 1 0 0 1 5 188.2 Tm (767deecf-cc0f...) Tj T* ET
+BT 1 0 0 1 104.2126 188.2 Tm (COLLECTED) Tj T* ET
+BT 1 0 0 1 177.9134 188.2 Tm (system) Tj T* ET
+BT 1 0 0 1 257.2835 188.2 Tm (5 alert\(s\) captured) Tj T* ET
+BT 1 0 0 1 399.0157 188.2 Tm (2026-04-24 11:54:58) Tj T* ET
+BT 1 0 0 1 5 168.2 Tm (767deecf-cc0f...) Tj T* ET
+BT 1 0 0 1 104.2126 168.2 Tm (ACCESSED) Tj T* ET
+BT 1 0 0 1 177.9134 168.2 Tm (system) Tj T* ET
+BT 1 0 0 1 257.2835 168.2 Tm (Chain of custody log reviewed) Tj T* ET
+BT 1 0 0 1 399.0157 168.2 Tm (2026-04-24 11:58:21) Tj T* ET
+BT 1 0 0 1 5 148.2 Tm (dfc8b6ab-d523...) Tj T* ET
+BT 1 0 0 1 104.2126 148.2 Tm (COLLECTED) Tj T* ET
+BT 1 0 0 1 177.9134 148.2 Tm (system) Tj T* ET
+BT 1 0 0 1 257.2835 148.2 Tm (200 packets captured at time of detec...) Tj T* ET
+BT 1 0 0 1 399.0157 148.2 Tm (2026-04-24 11:54:36) Tj T* ET
+BT 1 0 0 1 5 128.2 Tm (dfc8b6ab-d523...) Tj T* ET
+BT 1 0 0 1 104.2126 128.2 Tm (ACCESSED) Tj T* ET
+BT 1 0 0 1 177.9134 128.2 Tm (system) Tj T* ET
+BT 1 0 0 1 257.2835 128.2 Tm (Chain of custody log reviewed) Tj T* ET
+BT 1 0 0 1 399.0157 128.2 Tm (2026-04-24 11:58:21) Tj T* ET
+BT 1 0 0 1 5 108.2 Tm (ead7163c-f1a0...) Tj T* ET
+BT 1 0 0 1 104.2126 108.2 Tm (COLLECTED) Tj T* ET
+BT 1 0 0 1 177.9134 108.2 Tm (system) Tj T* ET
+BT 1 0 0 1 257.2835 108.2 Tm (1 alert\(s\) captured) Tj T* ET
+BT 1 0 0 1 399.0157 108.2 Tm (2026-04-24 11:54:36) Tj T* ET
+BT 1 0 0 1 5 88.2 Tm (ead7163c-f1a0...) Tj T* ET
+BT 1 0 0 1 104.2126 88.2 Tm (ACCESSED) Tj T* ET
+BT 1 0 0 1 177.9134 88.2 Tm (system) Tj T* ET
+BT 1 0 0 1 257.2835 88.2 Tm (Chain of custody log reviewed) Tj T* ET
+BT 1 0 0 1 399.0157 88.2 Tm (2026-04-24 11:58:21) Tj T* ET
+BT 1 0 0 1 5 68.2 Tm (8ca8c7e3-1c85...) Tj T* ET
+BT 1 0 0 1 104.2126 68.2 Tm (COLLECTED) Tj T* ET
+BT 1 0 0 1 177.9134 68.2 Tm (system) Tj T* ET
+BT 1 0 0 1 257.2835 68.2 Tm (200 packets captured at time of detec...) Tj T* ET
+BT 1 0 0 1 399.0157 68.2 Tm (2026-04-24 11:54:14) Tj T* ET
+BT 1 0 0 1 5 48.2 Tm (8ca8c7e3-1c85...) Tj T* ET
+BT 1 0 0 1 104.2126 48.2 Tm (ACCESSED) Tj T* ET
+BT 1 0 0 1 177.9134 48.2 Tm (system) Tj T* ET
+BT 1 0 0 1 257.2835 48.2 Tm (Chain of custody log reviewed) Tj T* ET
+BT 1 0 0 1 399.0157 48.2 Tm (2026-04-24 11:58:21) Tj T* ET
+BT 1 0 0 1 5 28.2 Tm (25e5e742-3d45...) Tj T* ET
+BT 1 0 0 1 104.2126 28.2 Tm (COLLECTED) Tj T* ET
+BT 1 0 0 1 177.9134 28.2 Tm (system) Tj T* ET
+BT 1 0 0 1 257.2835 28.2 Tm (6 alert\(s\) captured) Tj T* ET
+BT 1 0 0 1 399.0157 28.2 Tm (2026-04-24 11:54:14) Tj T* ET
+BT 1 0 0 1 5 8.2 Tm (25e5e742-3d45...) Tj T* ET
+BT 1 0 0 1 104.2126 8.2 Tm (ACCESSED) Tj T* ET
+BT 1 0 0 1 177.9134 8.2 Tm (system) Tj T* ET
+BT 1 0 0 1 257.2835 8.2 Tm (Chain of custody log reviewed) Tj T* ET
+BT 1 0 0 1 399.0157 8.2 Tm (2026-04-24 11:58:22) Tj T* ET
+q
+1 J
+1 j
+.780392 .835294 .878431 RG
+.4 w
+n 0 220 m 473.3858 220 l S
+n 0 200 m 0 220 l S
+n 0 0 m 0 200 l S
+n 473.3858 200 m 473.3858 220 l S
+n 473.3858 0 m 473.3858 200 l S
+n 0 0 m 473.3858 0 l S
+n 0 200 m 473.3858 200 l S
+n 99.2126 200 m 99.2126 220 l S
+n 172.9134 200 m 172.9134 220 l S
+n 252.2835 200 m 252.2835 220 l S
+n 394.0157 200 m 394.0157 220 l S
+n 0 180 m 473.3858 180 l S
+n 0 160 m 473.3858 160 l S
+n 0 140 m 473.3858 140 l S
+n 0 120 m 473.3858 120 l S
+n 0 100 m 473.3858 100 l S
+n 0 80 m 473.3858 80 l S
+n 0 60 m 473.3858 60 l S
+n 0 40 m 473.3858 40 l S
+n 0 20 m 473.3858 20 l S
+n 99.2126 0 m 99.2126 200 l S
+n 172.9134 0 m 172.9134 200 l S
+n 252.2835 0 m 252.2835 200 l S
+n 394.0157 0 m 394.0157 200 l S
+Q
+Q
+Q
+q
+1 0 0 1 51.35433 562.0315 cm
+Q
+ 
+endstream
+endobj
+16 0 obj
+<<
+/Length 9377
+>>
+stream
+1 0 0 1 0 0 cm  BT /F1 12 Tf 14.4 TL ET
+q
+1 0 0 1 51.35433 774.5354 cm
+q
+.086275 .196078 .309804 rg
+BT 1 0 0 1 0 3 Tm /F2 13 Tf 16 TL (5. ML Anomaly Summary) Tj T* ET
+Q
+Q
+q
+1 0 0 1 51.35433 756.5354 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 3 Tm /F1 9 Tf 12 TL (The anomaly model flagged 35 event\(s\). Average score: 0.609. Highest score: 0.623.) Tj T* ET
+Q
+Q
+q
+1 0 0 1 90.70866 333.5354 cm
+q
+.086275 .196078 .309804 rg
+n 0 420 413.8583 -20 re f*
+1 1 1 rg
+n 0 400 413.8583 -20 re f*
+.933333 .960784 .972549 rg
+n 0 380 413.8583 -20 re f*
+1 1 1 rg
+n 0 360 413.8583 -20 re f*
+.933333 .960784 .972549 rg
+n 0 340 413.8583 -20 re f*
+1 1 1 rg
+n 0 320 413.8583 -20 re f*
+.933333 .960784 .972549 rg
+n 0 300 413.8583 -20 re f*
+1 1 1 rg
+n 0 280 413.8583 -20 re f*
+.933333 .960784 .972549 rg
+n 0 260 413.8583 -20 re f*
+1 1 1 rg
+n 0 240 413.8583 -20 re f*
+.933333 .960784 .972549 rg
+n 0 220 413.8583 -20 re f*
+1 1 1 rg
+n 0 200 413.8583 -20 re f*
+.933333 .960784 .972549 rg
+n 0 180 413.8583 -20 re f*
+1 1 1 rg
+n 0 160 413.8583 -20 re f*
+.933333 .960784 .972549 rg
+n 0 140 413.8583 -20 re f*
+1 1 1 rg
+n 0 120 413.8583 -20 re f*
+.933333 .960784 .972549 rg
+n 0 100 413.8583 -20 re f*
+1 1 1 rg
+n 0 80 413.8583 -20 re f*
+.933333 .960784 .972549 rg
+n 0 60 413.8583 -20 re f*
+1 1 1 rg
+n 0 40 413.8583 -20 re f*
+.933333 .960784 .972549 rg
+n 0 20 413.8583 -20 re f*
+.792157 .541176 .015686 rg
+n 181.4173 400 68.0315 -20 re f*
+.792157 .541176 .015686 rg
+n 181.4173 380 68.0315 -20 re f*
+.792157 .541176 .015686 rg
+n 181.4173 360 68.0315 -20 re f*
+.792157 .541176 .015686 rg
+n 181.4173 340 68.0315 -20 re f*
+.792157 .541176 .015686 rg
+n 181.4173 320 68.0315 -20 re f*
+.792157 .541176 .015686 rg
+n 181.4173 300 68.0315 -20 re f*
+.792157 .541176 .015686 rg
+n 181.4173 280 68.0315 -20 re f*
+.792157 .541176 .015686 rg
+n 181.4173 260 68.0315 -20 re f*
+.792157 .541176 .015686 rg
+n 181.4173 240 68.0315 -20 re f*
+.792157 .541176 .015686 rg
+n 181.4173 220 68.0315 -20 re f*
+.792157 .541176 .015686 rg
+n 181.4173 200 68.0315 -20 re f*
+.792157 .541176 .015686 rg
+n 181.4173 180 68.0315 -20 re f*
+.792157 .541176 .015686 rg
+n 181.4173 160 68.0315 -20 re f*
+.792157 .541176 .015686 rg
+n 181.4173 140 68.0315 -20 re f*
+.792157 .541176 .015686 rg
+n 181.4173 120 68.0315 -20 re f*
+.792157 .541176 .015686 rg
+n 181.4173 100 68.0315 -20 re f*
+.792157 .541176 .015686 rg
+n 181.4173 80 68.0315 -20 re f*
+.792157 .541176 .015686 rg
+n 181.4173 60 68.0315 -20 re f*
+.792157 .541176 .015686 rg
+n 181.4173 40 68.0315 -20 re f*
+.792157 .541176 .015686 rg
+n 181.4173 20 68.0315 -20 re f*
+1 1 1 rg
+BT /F2 8.5 Tf 12 TL ET
+BT 1 0 0 1 5 407.5 Tm (Source) Tj T* ET
+BT 1 0 0 1 95.70866 407.5 Tm (Target) Tj T* ET
+BT 1 0 0 1 186.4173 407.5 Tm (Severity) Tj T* ET
+BT 1 0 0 1 254.4488 407.5 Tm (Score) Tj T* ET
+BT 1 0 0 1 316.811 407.5 Tm (Timestamp) Tj T* ET
+0 0 0 rg
+BT /F1 7.8 Tf 12 TL ET
+BT 1 0 0 1 5 388.2 Tm (142.251.38.14) Tj T* ET
+BT 1 0 0 1 95.70866 388.2 Tm (192.168.100.29) Tj T* ET
+1 1 1 rg
+BT 1 0 0 1 186.4173 388.2 Tm (MEDIUM) Tj T* ET
+0 0 0 rg
+BT 1 0 0 1 254.4488 388.2 Tm (0.607) Tj T* ET
+BT 1 0 0 1 316.811 388.2 Tm (2026-04-24 11:49:44) Tj T* ET
+BT 1 0 0 1 5 368.2 Tm (142.251.38.46) Tj T* ET
+BT 1 0 0 1 95.70866 368.2 Tm (192.168.100.29) Tj T* ET
+1 1 1 rg
+BT 1 0 0 1 186.4173 368.2 Tm (MEDIUM) Tj T* ET
+0 0 0 rg
+BT 1 0 0 1 254.4488 368.2 Tm (0.609) Tj T* ET
+BT 1 0 0 1 316.811 368.2 Tm (2026-04-24 11:49:44) Tj T* ET
+BT 1 0 0 1 5 348.2 Tm (142.251.155.119) Tj T* ET
+BT 1 0 0 1 95.70866 348.2 Tm (192.168.100.29) Tj T* ET
+1 1 1 rg
+BT 1 0 0 1 186.4173 348.2 Tm (MEDIUM) Tj T* ET
+0 0 0 rg
+BT 1 0 0 1 254.4488 348.2 Tm (0.611) Tj T* ET
+BT 1 0 0 1 316.811 348.2 Tm (2026-04-24 11:49:44) Tj T* ET
+BT 1 0 0 1 5 328.2 Tm (192.168.100.1) Tj T* ET
+BT 1 0 0 1 95.70866 328.2 Tm (192.168.100.29) Tj T* ET
+1 1 1 rg
+BT 1 0 0 1 186.4173 328.2 Tm (MEDIUM) Tj T* ET
+0 0 0 rg
+BT 1 0 0 1 254.4488 328.2 Tm (0.607) Tj T* ET
+BT 1 0 0 1 316.811 328.2 Tm (2026-04-24 11:49:44) Tj T* ET
+BT 1 0 0 1 5 308.2 Tm (142.250.187.3) Tj T* ET
+BT 1 0 0 1 95.70866 308.2 Tm (192.168.100.29) Tj T* ET
+1 1 1 rg
+BT 1 0 0 1 186.4173 308.2 Tm (MEDIUM) Tj T* ET
+0 0 0 rg
+BT 1 0 0 1 254.4488 308.2 Tm (0.610) Tj T* ET
+BT 1 0 0 1 316.811 308.2 Tm (2026-04-24 11:49:44) Tj T* ET
+BT 1 0 0 1 5 288.2 Tm (0.0.0.0) Tj T* ET
+BT 1 0 0 1 95.70866 288.2 Tm (255.255.255.255) Tj T* ET
+1 1 1 rg
+BT 1 0 0 1 186.4173 288.2 Tm (MEDIUM) Tj T* ET
+0 0 0 rg
+BT 1 0 0 1 254.4488 288.2 Tm (0.601) Tj T* ET
+BT 1 0 0 1 316.811 288.2 Tm (2026-04-24 11:50:02) Tj T* ET
+BT 1 0 0 1 5 268.2 Tm (20.195.84.7) Tj T* ET
+BT 1 0 0 1 95.70866 268.2 Tm (192.168.100.29) Tj T* ET
+1 1 1 rg
+BT 1 0 0 1 186.4173 268.2 Tm (MEDIUM) Tj T* ET
+0 0 0 rg
+BT 1 0 0 1 254.4488 268.2 Tm (0.607) Tj T* ET
+BT 1 0 0 1 316.811 268.2 Tm (2026-04-24 11:50:02) Tj T* ET
+BT 1 0 0 1 5 248.2 Tm (20.42.73.31) Tj T* ET
+BT 1 0 0 1 95.70866 248.2 Tm (192.168.100.29) Tj T* ET
+1 1 1 rg
+BT 1 0 0 1 186.4173 248.2 Tm (MEDIUM) Tj T* ET
+0 0 0 rg
+BT 1 0 0 1 254.4488 248.2 Tm (0.606) Tj T* ET
+BT 1 0 0 1 316.811 248.2 Tm (2026-04-24 11:50:19) Tj T* ET
+BT 1 0 0 1 5 228.2 Tm (142.250.202.238) Tj T* ET
+BT 1 0 0 1 95.70866 228.2 Tm (192.168.100.29) Tj T* ET
+1 1 1 rg
+BT 1 0 0 1 186.4173 228.2 Tm (MEDIUM) Tj T* ET
+0 0 0 rg
+BT 1 0 0 1 254.4488 228.2 Tm (0.613) Tj T* ET
+BT 1 0 0 1 316.811 228.2 Tm (2026-04-24 11:50:19) Tj T* ET
+BT 1 0 0 1 5 208.2 Tm (4.186.9.165) Tj T* ET
+BT 1 0 0 1 95.70866 208.2 Tm (192.168.100.29) Tj T* ET
+1 1 1 rg
+BT 1 0 0 1 186.4173 208.2 Tm (MEDIUM) Tj T* ET
+0 0 0 rg
+BT 1 0 0 1 254.4488 208.2 Tm (0.608) Tj T* ET
+BT 1 0 0 1 316.811 208.2 Tm (2026-04-24 11:52:00) Tj T* ET
+BT 1 0 0 1 5 188.2 Tm (142.250.202.174) Tj T* ET
+BT 1 0 0 1 95.70866 188.2 Tm (192.168.100.29) Tj T* ET
+1 1 1 rg
+BT 1 0 0 1 186.4173 188.2 Tm (MEDIUM) Tj T* ET
+0 0 0 rg
+BT 1 0 0 1 254.4488 188.2 Tm (0.614) Tj T* ET
+BT 1 0 0 1 316.811 188.2 Tm (2026-04-24 11:52:44) Tj T* ET
+BT 1 0 0 1 5 168.2 Tm (142.251.151.119) Tj T* ET
+BT 1 0 0 1 95.70866 168.2 Tm (192.168.100.29) Tj T* ET
+1 1 1 rg
+BT 1 0 0 1 186.4173 168.2 Tm (MEDIUM) Tj T* ET
+0 0 0 rg
+BT 1 0 0 1 254.4488 168.2 Tm (0.613) Tj T* ET
+BT 1 0 0 1 316.811 168.2 Tm (2026-04-24 11:54:14) Tj T* ET
+BT 1 0 0 1 5 148.2 Tm (142.250.202.163) Tj T* ET
+BT 1 0 0 1 95.70866 148.2 Tm (192.168.100.29) Tj T* ET
+1 1 1 rg
+BT 1 0 0 1 186.4173 148.2 Tm (MEDIUM) Tj T* ET
+0 0 0 rg
+BT 1 0 0 1 254.4488 148.2 Tm (0.613) Tj T* ET
+BT 1 0 0 1 316.811 148.2 Tm (2026-04-24 11:54:14) Tj T* ET
+BT 1 0 0 1 5 128.2 Tm (216.239.34.223) Tj T* ET
+BT 1 0 0 1 95.70866 128.2 Tm (192.168.100.29) Tj T* ET
+1 1 1 rg
+BT 1 0 0 1 186.4173 128.2 Tm (MEDIUM) Tj T* ET
+0 0 0 rg
+BT 1 0 0 1 254.4488 128.2 Tm (0.604) Tj T* ET
+BT 1 0 0 1 316.811 128.2 Tm (2026-04-24 11:54:14) Tj T* ET
+BT 1 0 0 1 5 108.2 Tm (142.251.38.2) Tj T* ET
+BT 1 0 0 1 95.70866 108.2 Tm (192.168.100.29) Tj T* ET
+1 1 1 rg
+BT 1 0 0 1 186.4173 108.2 Tm (MEDIUM) Tj T* ET
+0 0 0 rg
+BT 1 0 0 1 254.4488 108.2 Tm (0.606) Tj T* ET
+BT 1 0 0 1 316.811 108.2 Tm (2026-04-24 11:54:14) Tj T* ET
+BT 1 0 0 1 5 88.2 Tm (142.250.202.202) Tj T* ET
+BT 1 0 0 1 95.70866 88.2 Tm (192.168.100.29) Tj T* ET
+1 1 1 rg
+BT 1 0 0 1 186.4173 88.2 Tm (MEDIUM) Tj T* ET
+0 0 0 rg
+BT 1 0 0 1 254.4488 88.2 Tm (0.612) Tj T* ET
+BT 1 0 0 1 316.811 88.2 Tm (2026-04-24 11:54:14) Tj T* ET
+BT 1 0 0 1 5 68.2 Tm (142.250.202.234) Tj T* ET
+BT 1 0 0 1 95.70866 68.2 Tm (192.168.100.29) Tj T* ET
+1 1 1 rg
+BT 1 0 0 1 186.4173 68.2 Tm (MEDIUM) Tj T* ET
+0 0 0 rg
+BT 1 0 0 1 254.4488 68.2 Tm (0.617) Tj T* ET
+BT 1 0 0 1 316.811 68.2 Tm (2026-04-24 11:54:14) Tj T* ET
+BT 1 0 0 1 5 48.2 Tm (18.97.36.69) Tj T* ET
+BT 1 0 0 1 95.70866 48.2 Tm (192.168.100.29) Tj T* ET
+1 1 1 rg
+BT 1 0 0 1 186.4173 48.2 Tm (MEDIUM) Tj T* ET
+0 0 0 rg
+BT 1 0 0 1 254.4488 48.2 Tm (0.605) Tj T* ET
+BT 1 0 0 1 316.811 48.2 Tm (2026-04-24 11:54:36) Tj T* ET
+BT 1 0 0 1 5 28.2 Tm (-) Tj T* ET
+BT 1 0 0 1 95.70866 28.2 Tm (-) Tj T* ET
+1 1 1 rg
+BT 1 0 0 1 186.4173 28.2 Tm (MEDIUM) Tj T* ET
+0 0 0 rg
+BT 1 0 0 1 254.4488 28.2 Tm (0.623) Tj T* ET
+BT 1 0 0 1 316.811 28.2 Tm (2026-04-24 11:54:57) Tj T* ET
+BT 1 0 0 1 5 8.2 Tm (192.168.100.1) Tj T* ET
+BT 1 0 0 1 95.70866 8.2 Tm (192.168.100.29) Tj T* ET
+1 1 1 rg
+BT 1 0 0 1 186.4173 8.2 Tm (MEDIUM) Tj T* ET
+0 0 0 rg
+BT 1 0 0 1 254.4488 8.2 Tm (0.606) Tj T* ET
+BT 1 0 0 1 316.811 8.2 Tm (2026-04-24 11:54:57) Tj T* ET
+q
+1 J
+1 j
+.780392 .835294 .878431 RG
+.4 w
+n 0 420 m 413.8583 420 l S
+n 0 0 m 413.8583 0 l S
+n 0 0 m 0 420 l S
+n 413.8583 0 m 413.8583 420 l S
+n 0 400 m 413.8583 400 l S
+n 0 380 m 413.8583 380 l S
+n 0 360 m 413.8583 360 l S
+n 0 340 m 413.8583 340 l S
+n 0 320 m 413.8583 320 l S
+n 0 300 m 413.8583 300 l S
+n 0 280 m 413.8583 280 l S
+n 0 260 m 413.8583 260 l S
+n 0 240 m 413.8583 240 l S
+n 0 220 m 413.8583 220 l S
+n 0 200 m 413.8583 200 l S
+n 0 180 m 413.8583 180 l S
+n 0 160 m 413.8583 160 l S
+n 0 140 m 413.8583 140 l S
+n 0 120 m 413.8583 120 l S
+n 0 100 m 413.8583 100 l S
+n 0 80 m 413.8583 80 l S
+n 0 60 m 413.8583 60 l S
+n 0 40 m 413.8583 40 l S
+n 0 20 m 413.8583 20 l S
+n 90.70866 0 m 90.70866 420 l S
+n 181.4173 0 m 181.4173 420 l S
+n 249.4488 0 m 249.4488 420 l S
+n 311.811 0 m 311.811 420 l S
+Q
+Q
+Q
+q
+1 0 0 1 51.35433 322.1969 cm
+Q
+q
+1 0 0 1 51.35433 320.1969 cm
+q
+1 w
+1 J
+.780392 .835294 .878431 RG
+n 0 0 m 492.5669 0 l S
+Q
+Q
+q
+1 0 0 1 51.35433 305.1969 cm
+q
+.317647 .380392 .435294 rg
+BT 1 0 0 1 0 2.5 Tm /F1 7.5 Tf 10 TL (ForenSight DFIR automated report. Evidence hashes are SHA-256 fingerprints and custody rows are append-only audit entries.) Tj T* ET
+Q
+Q
+ 
+endstream
+endobj
+xref
+0 17
+0000000000 65535 f 
+0000000061 00000 n 
+0000000102 00000 n 
+0000000209 00000 n 
+0000000321 00000 n 
+0000000526 00000 n 
+0000000731 00000 n 
+0000000936 00000 n 
+0000001141 00000 n 
+0000001346 00000 n 
+0000001415 00000 n 
+0000001696 00000 n 
+0000001780 00000 n 
+0000012374 00000 n 
+0000024508 00000 n 
+0000037152 00000 n 
+0000041575 00000 n 
+trailer
+<<
+/ID 
+[<6d7782d84fccd511b20f47e4a6115004><6d7782d84fccd511b20f47e4a6115004>]
+% ReportLab generated PDF document -- digest (opensource)
+
+/Info 10 0 R
+/Root 9 0 R
+/Size 17
+>>
+startxref
+51004
+%%EOF

@@ -1,0 +1,30 @@
+{
+  "alert_id": "monitor-c6c2e5bb-6c93-451f-a82c-c257f59809ce",
+  "alerts": [
+    {
+      "type": "port_scan",
+      "rule": "Rapid access to multiple destination ports",
+      "severity": "critical",
+      "src": "192.168.100.65",
+      "dst": "192.168.100.29",
+      "port_count": 50
+    },
+    {
+      "type": "traffic_flood",
+      "rule": "High-rate packet flood from single source",
+      "severity": "high",
+      "src": "192.168.100.65",
+      "dst": "192.168.100.29",
+      "packet_count": 90
+    },
+    {
+      "type": "ml_anomaly",
+      "rule": "ML Anomaly Detection",
+      "severity": "medium",
+      "src": "4.213.25.241",
+      "dst": "192.168.100.29",
+      "score": 0.6001
+    }
+  ],
+  "captured_at": "2026-04-25T06:15:51.942510"
+}

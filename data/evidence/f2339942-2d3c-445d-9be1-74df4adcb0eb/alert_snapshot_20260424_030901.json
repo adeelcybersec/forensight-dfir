@@ -1,0 +1,14 @@
+{
+  "alert_id": "monitor-e5b0c713-638d-47d5-895d-a4b16273cbda",
+  "alerts": [
+    {
+      "type": "port_scan",
+      "rule": "Rapid access to multiple destination ports",
+      "severity": "high",
+      "src": "192.168.100.1",
+      "dst": "192.168.100.29",
+      "port_count": 6
+    }
+  ],
+  "captured_at": "2026-04-24T03:09:01.519161"
+}

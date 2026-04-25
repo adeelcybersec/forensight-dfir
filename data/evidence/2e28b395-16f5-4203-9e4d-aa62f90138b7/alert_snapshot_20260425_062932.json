@@ -1,0 +1,31 @@
+{
+  "alert_id": "monitor-3a758b7c-09cf-465f-a2c5-1eb00c5d2d93",
+  "alerts": [
+    {
+      "type": "brute_force_attempt",
+      "rule": "Repeated access attempts against sensitive service",
+      "severity": "high",
+      "src": "192.168.100.65",
+      "dst": "192.168.100.29",
+      "port": 22,
+      "attempt_count": 17
+    },
+    {
+      "type": "ml_anomaly",
+      "rule": "ML Anomaly Detection",
+      "severity": "medium",
+      "src": "160.79.104.10",
+      "dst": "192.168.100.29",
+      "score": 0.6082
+    },
+    {
+      "type": "ml_anomaly",
+      "rule": "ML Anomaly Detection",
+      "severity": "medium",
+      "src": "142.250.202.238",
+      "dst": "192.168.100.29",
+      "score": 0.6124
+    }
+  ],
+  "captured_at": "2026-04-25T06:29:32.047435"
+}

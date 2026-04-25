@@ -1,0 +1,22 @@
+{
+  "alert_id": "monitor-f4caa358-ead4-42cc-804f-391427d9a717",
+  "alerts": [
+    {
+      "type": "port_scan",
+      "rule": "Rapid access to multiple destination ports",
+      "severity": "critical",
+      "src": "192.168.100.65",
+      "dst": "192.168.100.29",
+      "port_count": 99
+    },
+    {
+      "type": "traffic_flood",
+      "rule": "High-rate packet flood from single source",
+      "severity": "critical",
+      "src": "192.168.100.65",
+      "dst": "192.168.100.29",
+      "packet_count": 181
+    }
+  ],
+  "captured_at": "2026-04-25T06:34:27.985818"
+}

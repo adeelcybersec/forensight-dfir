@@ -1,0 +1,14 @@
+{
+  "alert_id": "monitor-a14db437-79a6-46bc-a9c8-fa64fe063d39",
+  "alerts": [
+    {
+      "type": "ml_anomaly",
+      "rule": "ML Anomaly Detection",
+      "severity": "medium",
+      "src": "4.186.9.165",
+      "dst": "192.168.100.29",
+      "score": 0.6078
+    }
+  ],
+  "captured_at": "2026-04-24T11:52:00.390361"
+}

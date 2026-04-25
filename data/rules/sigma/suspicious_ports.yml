@@ -1,0 +1,13 @@
+title: Suspicious Open Ports
+description: Detect risky ports exposed on scanned hosts
+severity: high
+
+detection:
+  ports:
+    - 21    # FTP — unencrypted file transfer
+    - 23    # Telnet — unencrypted remote shell
+    - 445   # SMB — ransomware vector
+    - 1433  # MSSQL — database exposure
+    - 3389  # RDP — brute-force target
+    - 4444  # Metasploit default listener
+    - 1337  # Common backdoor port

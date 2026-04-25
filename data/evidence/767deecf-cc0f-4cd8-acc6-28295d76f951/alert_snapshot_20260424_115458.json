@@ -1,0 +1,46 @@
+{
+  "alert_id": "monitor-6589bcba-ae28-4d73-b405-3818c63ef36a",
+  "alerts": [
+    {
+      "type": "ml_anomaly",
+      "rule": "ML Anomaly Detection",
+      "severity": "medium",
+      "src": null,
+      "dst": null,
+      "score": 0.6229
+    },
+    {
+      "type": "ml_anomaly",
+      "rule": "ML Anomaly Detection",
+      "severity": "medium",
+      "src": "192.168.100.1",
+      "dst": "192.168.100.29",
+      "score": 0.6058
+    },
+    {
+      "type": "ml_anomaly",
+      "rule": "ML Anomaly Detection",
+      "severity": "medium",
+      "src": "52.110.18.6",
+      "dst": "192.168.100.29",
+      "score": 0.6059
+    },
+    {
+      "type": "ml_anomaly",
+      "rule": "ML Anomaly Detection",
+      "severity": "medium",
+      "src": "40.99.68.34",
+      "dst": "192.168.100.29",
+      "score": 0.6059
+    },
+    {
+      "type": "ml_anomaly",
+      "rule": "ML Anomaly Detection",
+      "severity": "medium",
+      "src": "142.251.155.119",
+      "dst": "192.168.100.29",
+      "score": 0.6113
+    }
+  ],
+  "captured_at": "2026-04-24T11:54:58.005750"
+}
