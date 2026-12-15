@@ -1,0 +1,29 @@
+title: Inbound RDP From Public Address
+id: 6f1c2b4e-6a52-4a1f-9a6e-1b7b0c0f4c03
+status: experimental
+description: New RDP connection whose source is not an RFC 1918 or loopback address.
+author: Adeel Ahmad
+date: 2026-12-15
+references:
+  - https://attack.mitre.org/techniques/T1021/001/
+logsource:
+  product: forensight
+  category: network_connection
+detection:
+  selection:
+    transport: TCP
+    tcp_flags: S
+    dst_port: 3389
+  internal_source:
+    src_ip|cidr:
+      - 10.0.0.0/8
+      - 172.16.0.0/12
+      - 192.168.0.0/16
+      - 127.0.0.0/8
+  condition: selection and not internal_source
+falsepositives:
+  - Deliberately exposed jump hosts (should not exist)
+level: high
+tags:
+  - attack.lateral_movement
+  - attack.t1021.001

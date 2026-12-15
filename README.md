@@ -1,178 +1,237 @@
-# ForenSight DFIR
+<div align="center">
 
-Automated Digital Forensic Incident Response Platform  
-**FastAPI · Streamlit · SQLite · IsolationForest ML**
+# 🛡️ ForenSight DFIR
 
----
+**A lightweight network forensics and mini-SOC platform: ingest PCAPs and Suricata logs, detect attacks with Sigma and correlation rules mapped to MITRE ATT&CK, and manage cases with a tamper-evident chain of custody.**
 
-## Quick Start
+[![CI](https://github.com/adeelcybersec/forensight-dfir/actions/workflows/ci.yml/badge.svg)](https://github.com/adeelcybersec/forensight-dfir/actions/workflows/ci.yml)
+![License: MIT](https://img.shields.io/badge/license-MIT-blue)
+![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-blue)
+
+</div>
+
+> **Status:** student portfolio project (v1.0.0). It is tested and validated in a synthetic lab only;
+> it has **not** been evaluated on production traffic. See [Measured results](#measured-results) and
+> [Known limitations](#known-limitations).
+
+## Screenshots
+
+Captured from the running stack in demo mode with `python -m lab.screenshots` (synthetic data, bannered).
+
+| Overview | Incidents |
+|---|---|
+| ![Overview](docs/assets/overview.png) | ![Incidents](docs/assets/incidents.png) |
+| **Alerts** | **Evidence & custody** |
+| ![Alerts](docs/assets/alerts.png) | ![Evidence](docs/assets/evidence.png) |
+
+No animated GIF is included in this release.
+
+## Features
+
+| Area | What it does |
+|---|---|
+| **Ingest** | Offline PCAP/PCAPNG upload (Scapy, streaming), Suricata `eve.json` import, optional live capture |
+| **Detection** | Per-minute correlation rules (port scan, host sweep, brute force, SYN flood/DDoS), real **Sigma** rules parsed by **pySigma**, threat-intel IP matching, optional IsolationForest anomaly scoring |
+| **ATT&CK** | Every rule carries technique IDs; coverage heatmap and per-incident mapping |
+| **Forensics** | SHA-256 + MD5 on ingest, read-only evidence store, **hash-chained append-only custody log**, integrity re-verification, ZIP export with manifest, optional **YARA** scan |
+| **Cases** | Incidents with status, severity, assignee, notes, linked alerts and evidence |
+| **Reports** | PDF incident report: cover, summary, timeline, IOCs, ATT&CK table, evidence hashes, custody status, recommendations |
+| **Threat intel** | abuse.ch Feodo Tracker and Emerging Threats feeds with expiry; AbuseIPDB and AlienVault OTX lookups with caching, 429 handling and offline mode |
+| **Response** | Firewall blocking **off by default**, dry-run mode, never blocks private/loopback/reserved ranges or allowlisted networks |
+| **Alerting** | Optional Slack, generic webhook and SMTP e-mail connectors |
+| **Security** | JWT auth with viewer/analyst/admin roles, no public sign-up, rate limiting, locked-down CORS, security headers, upload size and type checks |
+| **Demo mode** | Clearly bannered synthetic dataset (RFC 5737 documentation IPs only) so the UI has content |
+
+## Architecture
+
+```mermaid
+flowchart LR
+    subgraph Sources
+        P[PCAP upload] --> N
+        S[Suricata eve.json] --> N
+        L[Live capture<br/>Scapy] --> N
+    end
+    N[Normaliser<br/>NetEvent] --> D{Detection engine}
+    D --> C[Correlation rules<br/>windowed thresholds]
+    D --> SG[Sigma rules<br/>pySigma]
+    D --> TI[Threat-intel match]
+    D --> ML[IsolationForest<br/>optional]
+    TI -.feeds.-> F[(Feodo / ET / AbuseIPDB / OTX<br/>cached, TTL)]
+    C & SG & TI & ML --> A[Alerts + ATT&CK IDs]
+    A --> I[Incidents]
+    A --> R[Response gate<br/>off / dry-run / enforce]
+    A --> NT[Slack / webhook / e-mail]
+    P & S --> E[(Evidence store<br/>SHA-256 + MD5)]
+    E --> CC[(Hash-chained<br/>custody log)]
+    I --> PDF[PDF report]
+    API[FastAPI + JWT] --- A & I & E
+    UI[Streamlit dashboard] --> API
+```
+
+Details: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
+
+## Detection coverage
+
+| Rule | Engine | ATT&CK | Logic |
+|---|---|---|---|
+| Port scan | correlation | T1046 | ≥15 distinct ports SYN-probed on one host by one source within 60 s |
+| Host sweep | correlation | T1018, T1046 | ≥15 hosts probed on one port within 60 s |
+| Authentication brute force | correlation | T1110 | ≥10 new connections to an auth port (SSH, RDP, SMB…) within 60 s |
+| SYN flood / Distributed SYN flood | correlation | T1498.001 | ≥200 SYNs to one service within 60 s (≥20 sources = distributed) |
+| Traffic with known-malicious IP | intel | T1071 (best fit) | Source or destination on an unexpired feed entry |
+| Connection to backdoor/RAT port | Sigma | T1571 | New TCP connection to 4444, 1337, 31337, 12345, 6667 |
+| Default Tor ports | Sigma | T1090.003 | New TCP connection to 9001/9030/9050/9150 |
+| Inbound RDP from public address | Sigma | T1021.001 | SYN to 3389 from a non-RFC 1918 source |
+| SMB to external address | Sigma | T1021.002 | SYN to 445 on a non-RFC 1918 destination |
+| Anomalous host behaviour | ML | – | IsolationForest score above the 99th percentile of the benign baseline |
+
+All thresholds are configurable. Rule logic is explained in [docs/DETECTION.md](docs/DETECTION.md).
+
+## Quick start
+
+**Docker (recommended)**
 
 ```bash
-pip install -r requirements.txt
-python start.py
+cp .env.example .env      # set FORENSIGHT_SECRET_KEY and FORENSIGHT_BOOTSTRAP_ADMIN_PASSWORD
+docker compose up --build
+# Dashboard: http://localhost:8501   API docs: http://localhost:8000/docs
 ```
 
-| Service   | URL                         |
-|-----------|-----------------------------|
-| Dashboard | http://localhost:8501        |
-| API       | http://127.0.0.1:8000        |
-| API Docs  | http://127.0.0.1:8000/docs   |
+Set `FORENSIGHT_DEMO_MODE=true` in `.env` to load the synthetic demo dataset.
 
-> **Windows:** Packet capture requires [Npcap](https://npcap.com) to be installed.  
-> **Linux/macOS:** Run with `sudo` or grant raw socket permission to Python.
-
----
-
-## Manual Start (Two Terminals)
+**Manual**
 
 ```bash
-# Terminal 1 — FastAPI backend
-uvicorn app.main:app --host 127.0.0.1 --port 8000
-
-# Terminal 2 — Streamlit dashboard
-streamlit run app/dashboard/streamlit_app.py --server.port 8501
+python -m venv .venv && . .venv/bin/activate      # Windows: .venv\Scripts\activate
+pip install -r requirements.lock && pip install --no-deps -e .
+python build_model.py                              # optional: builds models/iforest.joblib
+cp .env.example .env                               # then edit it
+uvicorn app.main:app --port 8000
+streamlit run app/dashboard/Home.py                # second terminal
 ```
 
----
+Live capture needs root (Linux) or Npcap + Administrator (Windows). PCAP analysis needs neither.
 
-## Configuration (.env)
+## Configuration
 
-| Variable | Default | Description |
+All settings are environment variables with the prefix `FORENSIGHT_`. See [`.env.example`](.env.example).
+
+| Variable | Default | Purpose |
 |---|---|---|
-| `PACKET_CAPTURE_INTERFACE` | `Wi-Fi` | Interface name — `Wi-Fi` / `Ethernet` on Windows, `eth0` / `wlan0` on Linux |
-| `PACKET_CAPTURE_LIMIT` | `200` | Packets captured per detection cycle |
-| `ML_THRESHOLD` | `0.60` | Anomaly score (0–1) above which ML events become alerts |
-| `MONITOR_INTERVAL_SECONDS` | `15` | How often the realtime monitor runs |
-| `ACTIVE_RESPONSE` | `false` | `true` = actually block IPs at the firewall (needs admin/root) |
-| `SLACK_WEBHOOK_URL` | _(empty)_ | Slack webhook for HIGH/CRITICAL alert notifications |
-| `THREAT_INTEL_REFRESH_HOURS` | `6` | Live feed refresh interval (0 = disable) |
-| `ABUSEIPDB_API_KEY` | _(empty)_ | Free key from https://www.abuseipdb.com/register |
-| `SECRET_KEY` | _(change me)_ | JWT signing key — set a strong random value in production |
+| `SECRET_KEY` | *(required in production)* | JWT signing key (≥32 chars) |
+| `BOOTSTRAP_ADMIN_USER` / `_PASSWORD` | `admin` / *(unset)* | First admin, created only when no users exist |
+| `DB_URL` | SQLite in `data/` | Any SQLAlchemy URL (PostgreSQL supported) |
+| `CORS_ORIGINS` | `http://localhost:8501` | Comma-separated browser origins |
+| `DEMO_MODE` | `false` | Load the labelled synthetic dataset |
+| `WINDOW_SECONDS` | `60` | Correlation time window |
+| `PORT_SCAN_THRESHOLD`, `BRUTE_FORCE_THRESHOLD`, `SYN_FLOOD_THRESHOLD`, … | 15, 10, 200 | Rule thresholds |
+| `ML_ENABLED` | `true` | Use the anomaly model if `models/iforest.joblib` exists |
+| `ACTIVE_RESPONSE_ENABLED` | `false` | Allow firewall actions at all |
+| `ACTIVE_RESPONSE_DRY_RUN` | `true` | Log the command instead of running it |
+| `RESPONSE_ALLOWLIST` | *(empty)* | Extra CIDRs that are never blocked |
+| `INTEL_OFFLINE` | `false` | Disable all outbound intel calls |
+| `ABUSEIPDB_API_KEY`, `OTX_API_KEY` | *(empty)* | Optional lookup providers |
+| `SLACK_WEBHOOK_URL`, `GENERIC_WEBHOOK_URL`, `SMTP_*` | *(empty)* | Optional notifications |
+| `NOTIFY_MIN_SEVERITY` | `high` | Lowest severity that triggers notifications |
 
----
+## API overview
 
-## First Use Workflow
+Interactive docs at `/docs` (disabled when `FORENSIGHT_ENV=production`). All routes are under `/api/v1`
+and need a bearer token except `/health`.
 
-1. `python start.py`
-2. Dashboard → **Actions** → **Start Detection Pipeline** (captures traffic, detects threats)
-3. Dashboard → **Alerts** (review findings)
-4. Dashboard → **Evidence** (inspect artifacts + SHA-256 integrity)
-5. Dashboard → **Actions** → **Start Monitor** (continuous background detection)
-6. Dashboard → **Threat Intelligence** (check live feed status)
-7. Dashboard → **PDF Report** → **Generate and Download PDF**
-
----
-
-## Replacing the ML Model
-
-The bundled `app/ml/models/anomaly_model.pkl` is a pre-trained IsolationForest.
-To swap in any open-source model (e.g. from Hugging Face or a custom train):
-
-1. Train or download a scikit-learn compatible model that accepts the same feature columns:  
-   `src_len`, `dst_len`, `protocol_id`, `has_ip`, `src_port`, `dst_port`
-2. Save it with `joblib.dump(model, "app/ml/models/anomaly_model.pkl")`
-3. Restart the server — it loads the model once at startup.
-
-Feature extraction lives in `app/ml/feature_extractor.py` if you need to adjust columns.
-
----
-
-## Live Threat Intelligence
-
-On startup, a background thread pulls fresh IP blocklists from:
-
-| Feed | Auth | What it contains |
+| Method | Path | Role |
 |---|---|---|
-| Emerging Threats compromised-ips.txt | None | Compromised hosts & attacker IPs |
-| Feodo Tracker ipblocklist.txt | None | Active C2 botnet IPs |
-| AbuseIPDB blacklist (top 10 000) | Free API key | Most-reported abusive IPs |
+| POST | `/auth/login`, `/auth/token` | – |
+| POST/GET | `/auth/users` | admin |
+| POST | `/analysis/pcap`, `/analysis/suricata`, `/analysis/live` | analyst |
+| GET | `/alerts`, `/stats/overview`, `/attack/coverage` | viewer |
+| GET/POST/PATCH | `/incidents`, `/incidents/{id}`, `/incidents/{id}/notes` | viewer / analyst |
+| GET | `/incidents/{id}/report.pdf` | viewer |
+| GET/POST | `/evidence`, `/evidence/{id}/verify`, `/evidence/{id}/custody`, `/evidence/export`, `/evidence/{id}/yara` | viewer / analyst |
+| GET | `/intel/lookup/{ip}`, `/intel/status` | viewer |
+| POST | `/intel/refresh`, `/response/block` | admin |
 
-All IPs merge into `data/rules/sigma/threat_intel.yml`, which the detection engine
-reads on every cycle. An offline cache at `data/threat_intel_cache.txt` preserves
-the last-known list when feeds are unreachable.
+## Testing
 
----
-
-## Project Structure
-
-```
-forensight/
-├── start.py                         ← Single-command launcher
-├── .env                             ← All configuration
-├── requirements.txt
-├── app/
-│   ├── main.py                      ← FastAPI app + startup/shutdown lifecycle
-│   ├── api/endpoints/
-│   │   ├── auth.py                  ← POST /auth/login, /auth/register, GET /auth/me
-│   │   ├── alerts.py                ← GET /alerts
-│   │   ├── detect.py                ← GET /detect, monitor start/stop/status
-│   │   ├── evidence.py              ← Evidence listing, integrity, custody, PDF report
-│   │   ├── ml.py                    ← GET /ml/predict
-│   │   ├── response.py              ← POST /response/block/{ip}, GET /response/blocklist
-│   │   ├── sniffer.py               ← GET /sniff
-│   │   └── threat_intel.py          ← GET /threat-intel/status, POST /threat-intel/refresh
-│   ├── core/
-│   │   ├── config.py                ← All settings (reads from .env)
-│   │   └── security.py              ← JWT creation/verification, password hashing
-│   ├── db/
-│   │   ├── base.py                  ← SQLAlchemy declarative base
-│   │   └── session.py               ← Engine + get_db() context manager
-│   ├── models/
-│   │   ├── alert.py                 ← Alert table
-│   │   ├── chain_of_custody.py      ← Append-only audit table
-│   │   ├── evidence.py              ← Evidence table
-│   │   └── user.py                  ← User table
-│   ├── ml/
-│   │   ├── feature_extractor.py     ← Packet → feature vector
-│   │   ├── predict.py               ← Model loaded once at startup; reload_model() for hot-swap
-│   │   └── models/
-│   │       └── anomaly_model.pkl    ← Pre-trained IsolationForest (swap to replace)
-│   ├── services/
-│   │   ├── alert_service.py         ← Save + query alerts
-│   │   ├── blocklist.py             ← JSON-backed IP blocklist
-│   │   ├── detection_engine.py      ← Brute-force, port-scan, flood, DDoS + ML passes
-│   │   ├── firewall.py              ← OS firewall commands (netsh / iptables)
-│   │   ├── forensics.py             ← Evidence collection, SHA-256 hashing, custody log
-│   │   ├── notifier.py              ← Slack webhook notifications
-│   │   ├── packet_sniffer.py        ← Scapy live capture + JSON packet log
-│   │   ├── response_engine.py       ← Blocklist + firewall + Slack per alert
-│   │   ├── rule_loader.py           ← Loads .yml rules from data/rules/sigma/
-│   │   └── threat_intel.py          ← Live feed scheduler
-│   ├── utils/
-│   │   └── report.py                ← ReportLab PDF generator
-│   └── dashboard/
-│       └── streamlit_app.py         ← 9-page Streamlit dashboard
-└── data/
-    ├── logs/                        ← packets.json (rolling packet capture log)
-    ├── evidence/                    ← Per-alert evidence folders + blocked_ips.json
-    ├── reports/                     ← Generated PDF reports
-    ├── rules/sigma/                 ← YAML detection rules + threat_intel.yml
-    └── threat_intel_cache.txt       ← Offline feed cache
+```bash
+pip install -r requirements-dev.lock && pip install --no-deps -e .
+pytest --cov=app          # 42 tests; packet capture and network calls are mocked
+ruff check . && mypy app && bandit -c pyproject.toml -r app -ll
 ```
 
----
+## Measured results
 
-## API Endpoints Summary
+Produced by the lab harness: 7 crafted attack scenarios mixed with benign background traffic, plus one
+benign-only capture. Reproduce with:
 
-| Method | Path | Description |
-|---|---|---|
-| POST | `/auth/register` | Create a user account |
-| POST | `/auth/login` | Get a JWT token |
-| GET | `/auth/me` | Current user info |
-| GET | `/sniff` | Capture live packets |
-| GET | `/detect` | Queue one detection run |
-| GET | `/detect/status/{id}` | Poll detection task status |
-| POST | `/detect/monitor/start` | Start background monitor |
-| POST | `/detect/monitor/stop` | Stop background monitor |
-| GET | `/detect/monitor/status` | Monitor state |
-| GET | `/alerts` | List alerts (filter by severity/run_id) |
-| GET | `/ml/predict` | Run anomaly prediction on live packets |
-| POST | `/response/block/{ip}` | Manually block an IP |
-| GET | `/response/blocklist` | View blocked IPs |
-| GET | `/evidence` | List all evidence |
-| GET | `/evidence/report/generate` | Download PDF report |
-| GET | `/evidence/{id}/integrity` | SHA-256 integrity check |
-| GET | `/evidence/{id}/custody` | Chain-of-custody log |
-| GET | `/evidence/{id}/download` | Download evidence file |
-| GET | `/threat-intel/status` | Feed scheduler status |
-| POST | `/threat-intel/refresh` | Force immediate feed refresh |
+```bash
+python build_model.py && python -m lab.generate_pcaps && python -m lab.run_validation
+```
+
+<!-- BEGIN validation.md (generated by lab/run_validation.py — do not edit by hand) -->
+| Scenario | ATT&CK | Packets | Detected | Rule FPs | ML FPs |
+|---|---|---:|:---:|---:|---:|
+| benign | - | 10,901 | n/a | 0 | 1 |
+| port_scan | T1046 | 8,775 | yes | 0 | 4 |
+| host_sweep | T1018 | 6,718 | yes | 0 | 4 |
+| ssh_brute_force | T1110 | 7,024 | yes | 0 | 2 |
+| syn_flood | T1498.001 | 9,407 | yes | 0 | 4 |
+| c2_beacon | T1071 | 5,757 | yes | 0 | 1 |
+| backdoor_port | T1571 | 6,327 | yes | 0 | 4 |
+| rdp_from_internet | T1021.001 | 6,541 | yes | 0 | 2 |
+
+Scenarios detected: **7/7** · rule false positives: **0** · ML false positives: **22** · 61,450 packets · run 2026-12-15T16:01:52Z (ForenSight 1.0.0, Python 3.13.17)
+<!-- END validation.md -->
+
+**Anomaly model** (from `models/model_card.json`, held-out lab test set): see
+[docs/MODEL_CARD.md](docs/MODEL_CARD.md). It is weak: it flags port scans and host sweeps but misses
+low-volume attacks and spoofed floods. For that reason ML alerts are low or medium severity, and the
+rule engines carry detection.
+
+**What these numbers do not show.** The traffic is crafted by `app/lab/synth.py`, which was written
+alongside the rules, so the scenarios are the cases the rules were designed for. These results show
+the logic works as specified. They are not a measure of real-world detection rate or false-positive
+rate. Replaying public captures (for example CIC-IDS2017) is on the roadmap.
+
+## Known limitations
+
+- Correlation works on packet metadata only; encrypted payloads are not inspected.
+- The anomaly model is trained on synthetic traffic and performs poorly (see model card).
+- Live capture analyses one bounded capture per request; there is no continuous sensor mode.
+- Sigma support covers the modifiers used by the bundled rules (wildcards, contains/startswith/endswith,
+  CIDR, regex, numbers, null). Correlation rules from the Sigma v2 spec are not implemented.
+- Single-node design; SQLite by default.
+
+## Roadmap
+
+- Replay public PCAP datasets (CIC-IDS2017, Malware-Traffic-Analysis) and report the results
+- Zeek `conn.log` ingest
+- MISP export of incident IOCs
+- Geo-IP map using a freely licensed database
+- Volatility 3 memory triage hook
+
+## Security and ethical use
+
+Use ForenSight only on networks you own or are authorised to monitor. Capturing other people's traffic
+without permission may be illegal. Lab attack traffic is generated offline using reserved documentation
+addresses and never sent anywhere. To report a vulnerability, see [SECURITY.md](SECURITY.md).
+
+## Acknowledgements
+
+Built on these open-source projects (licences in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)):
+[FastAPI](https://fastapi.tiangolo.com), [SQLAlchemy](https://www.sqlalchemy.org),
+[pySigma](https://github.com/SigmaHQ/pySigma), [Scapy](https://scapy.net),
+[scikit-learn](https://scikit-learn.org), [ReportLab](https://www.reportlab.com),
+[YARA](https://virustotal.github.io/yara/), [Streamlit](https://streamlit.io), [Plotly](https://plotly.com),
+[PyJWT](https://pyjwt.readthedocs.io), [slowapi](https://github.com/laurentS/slowapi). Threat data from
+[abuse.ch Feodo Tracker](https://feodotracker.abuse.ch), [Emerging Threats](https://rules.emergingthreats.net),
+[AbuseIPDB](https://www.abuseipdb.com) and [AlienVault OTX](https://otx.alienvault.com).
+Technique data from [MITRE ATT&CK®](https://attack.mitre.org).
+
+## License
+
+[MIT](LICENSE)
+
+## Author
+
+**Adeel Ahmad**, BS Cyber Security & Digital Forensics, The Islamia University of Bahawalpur.

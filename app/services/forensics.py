@@ -1,283 +1,194 @@
-"""
-services/forensics.py
+"""Evidence store: hashing (SHA-256 + MD5), hash-chained custody log, verification, export."""
 
-Evidence acquisition engine.
-On every alert trigger this module:
-  1. Copies the relevant packet log / scan log / alert JSON into
-     data/evidence/<evidence_uuid>/
-  2. Computes a SHA-256 hash of the file (immutable fingerprint)
-  3. Stores an Evidence row in the database
-  4. Writes an opening ChainOfCustody entry (action=COLLECTED)
-
-All subsequent reads also write a ChainOfCustody entry (action=ACCESSED)
-so every touch of an evidence file is permanently audited.
-"""
+from __future__ import annotations
 
 import hashlib
+import io
 import json
-import logging
-import os
-import shutil
+import re
 import uuid
+import zipfile
 from datetime import datetime
-from typing import Dict, List, Optional
+from pathlib import Path
+from typing import Any
 
-from app.core.config import settings
-from app.db.session import get_db
-from app.models.evidence import Evidence
-from app.models.chain_of_custody import ChainOfCustody
+from sqlalchemy import select
+from sqlalchemy.orm import Session
 
-logger = logging.getLogger(__name__)
+from app.core.config import get_settings
+from app.db import CustodyEntry, Evidence, utcnow
 
-# Base directory where evidence folders live
-_EVIDENCE_BASE = os.path.join(
-    os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))),
-    "data", "evidence",
-)
+GENESIS = "0" * 64
+_SAFE_NAME = re.compile(r"[^A-Za-z0-9._-]+")
 
 
-# ── Public API ─────────────────────────────────────────────────────────────────
-
-def collect_evidence_for_alert(
-    alert_id: str,
-    alerts: List[Dict],
-    scan_data: Optional[Dict] = None,
-    packet_data: Optional[List[Dict]] = None,
-    performed_by: str = "system",
-) -> List[Dict]:
-    """
-    Called once per detection run.
-    Collects up to three artifact files and returns a list of evidence dicts.
-    """
-    collected = []
-
-    # 1 — Alert snapshot (always collected)
-    ev = _collect_json(
-        data={"alert_id": alert_id, "alerts": alerts, "captured_at": datetime.utcnow().isoformat()},
-        alert_id=alert_id,
-        source_type="alert_snapshot",
-        description=f"{len(alerts)} alert(s) captured",
-        performed_by=performed_by,
-    )
-    if ev:
-        collected.append(ev)
-
-    # 2 — Scan results
-    if scan_data:
-        ev = _collect_json(
-            data=scan_data,
-            alert_id=alert_id,
-            source_type="scan_log",
-            description="Nmap scan results at time of detection",
-            performed_by=performed_by,
-        )
-        if ev:
-            collected.append(ev)
-
-    # 3 — Packet capture
-    if packet_data:
-        ev = _collect_json(
-            data=packet_data,
-            alert_id=alert_id,
-            source_type="packet_log",
-            description=f"{len(packet_data)} packets captured at time of detection",
-            performed_by=performed_by,
-        )
-        if ev:
-            collected.append(ev)
-
-    logger.info(f"[Forensics] Collected {len(collected)} evidence items for alert {alert_id}")
-    return collected
+def safe_filename(name: str) -> str:
+    """Strip directories and unusual characters so uploads cannot escape the evidence dir."""
+    base = Path(name).name or "evidence.bin"
+    return _SAFE_NAME.sub("_", base)[:120]
 
 
-def get_evidence_for_alert(alert_id: str, performed_by: str = "system") -> List[Dict]:
-    """Return all evidence items linked to an alert. Logs ACCESSED in chain."""
-    with get_db() as db:
-        rows = db.query(Evidence).filter(Evidence.alert_id == alert_id).all()
-        result = [_evidence_to_dict(r) for r in rows]
-        # Log access for every item
-        for row in rows:
-            _log_chain(db, row.id, "ACCESSED", performed_by, "Evidence queried via API")
-
-    return result
+def hash_bytes(data: bytes) -> tuple[str, str]:
+    return hashlib.sha256(data).hexdigest(), hashlib.md5(data, usedforsecurity=False).hexdigest()
 
 
-def get_all_evidence(limit: int = 200) -> List[Dict]:
-    """Return most recent evidence items."""
-    with get_db() as db:
-        rows = (
-            db.query(Evidence)
-            .order_by(Evidence.collected_at.desc())
-            .limit(limit)
-            .all()
-        )
-    return [_evidence_to_dict(r) for r in rows]
+def hash_file(path: Path) -> tuple[str, str]:
+    sha, md5 = hashlib.sha256(), hashlib.md5(usedforsecurity=False)
+    with path.open("rb") as fh:
+        for chunk in iter(lambda: fh.read(1 << 16), b""):
+            sha.update(chunk)
+            md5.update(chunk)
+    return sha.hexdigest(), md5.hexdigest()
 
 
-def verify_integrity(evidence_id: str, performed_by: str = "system") -> Dict:
-    """
-    Re-hash the evidence file and compare with stored SHA-256.
-    Returns {status: 'INTACT'|'COMPROMISED'|'MISSING', ...}
-    """
-    with get_db() as db:
-        row = db.query(Evidence).filter(Evidence.id == evidence_id).first()
-        if not row:
-            return {"status": "NOT_FOUND", "evidence_id": evidence_id}
-
-        file_path = row.file_path
-        stored_hash = row.sha256_hash
-
-        if not os.path.exists(file_path):
-            _log_chain(db, evidence_id, "INTEGRITY_FAIL", performed_by,
-                       "File missing from disk", json.dumps({"file_path": file_path}))
-            return {"status": "MISSING", "evidence_id": evidence_id, "file_path": file_path}
-
-        current_hash = _sha256(file_path)
-        if current_hash == stored_hash:
-            _log_chain(db, evidence_id, "ACCESSED", performed_by,
-                       "Integrity check passed", json.dumps({"hash": current_hash}))
-            return {
-                "status": "INTACT",
-                "evidence_id": evidence_id,
-                "sha256": current_hash,
-            }
-        else:
-            _log_chain(db, evidence_id, "INTEGRITY_FAIL", performed_by,
-                       "Hash mismatch — file may have been tampered with",
-                       json.dumps({"stored": stored_hash, "current": current_hash}))
-            return {
-                "status": "COMPROMISED",
-                "evidence_id": evidence_id,
-                "stored_hash": stored_hash,
-                "current_hash": current_hash,
-            }
+def _entry_hash(
+    prev: str, evidence_id: str, action: str, examiner: str, reason: str, ts: datetime
+) -> str:
+    material = "|".join([prev, evidence_id, action, examiner, reason, ts.isoformat()])
+    return hashlib.sha256(material.encode()).hexdigest()
 
 
-def get_chain_of_custody(evidence_id: str, performed_by: str = "system") -> List[Dict]:
-    """Return full append-only audit log for an evidence item."""
-    with get_db() as db:
-        rows = (
-            db.query(ChainOfCustody)
-            .filter(ChainOfCustody.evidence_id == evidence_id)
-            .order_by(ChainOfCustody.timestamp.asc())
-            .all()
-        )
-        # Log that the chain itself was accessed
-        if rows:
-            _log_chain(db, evidence_id, "ACCESSED", performed_by,
-                       "Chain of custody log reviewed")
-
-    return [_chain_to_dict(r) for r in rows]
-
-
-def export_evidence(evidence_id: str, performed_by: str = "system") -> Optional[str]:
-    """
-    Returns the absolute file path of the evidence file for download/export.
-    Logs EXPORTED in chain.
-    """
-    with get_db() as db:
-        row = db.query(Evidence).filter(Evidence.id == evidence_id).first()
-        if not row:
-            return None
-        _log_chain(db, evidence_id, "EXPORTED", performed_by,
-                   "Evidence file exported", json.dumps({"file_path": row.file_path}))
-    return row.file_path
-
-
-# ── Internal helpers ───────────────────────────────────────────────────────────
-
-def _collect_json(
-    data,
-    alert_id: str,
-    source_type: str,
-    description: str,
-    performed_by: str,
-) -> Optional[Dict]:
-    """Serialize `data` to JSON, save to disk, hash it, store Evidence row."""
-    try:
-        evidence_id = str(uuid.uuid4())
-        folder = os.path.join(_EVIDENCE_BASE, evidence_id)
-        os.makedirs(folder, exist_ok=True)
-
-        filename = f"{source_type}_{datetime.utcnow().strftime('%Y%m%d_%H%M%S')}.json"
-        file_path = os.path.join(folder, filename)
-
-        # Write file
-        with open(file_path, "w", encoding="utf-8") as f:
-            json.dump(data, f, indent=2, default=str)
-
-        # Hash it
-        sha256 = _sha256(file_path)
-
-        # Persist Evidence row + chain entry
-        with get_db() as db:
-            ev = Evidence(
-                id=evidence_id,
-                alert_id=alert_id,
-                source_type=source_type,
-                file_path=file_path,
-                sha256_hash=sha256,
-                description=description,
-                collected_by=performed_by,
-            )
-            db.add(ev)
-
-            _log_chain(
-                db, evidence_id, "COLLECTED", performed_by,
-                description,
-                json.dumps({"file": filename, "sha256": sha256, "size_bytes": os.path.getsize(file_path)}),
-            )
-
-        logger.info(f"[Forensics] Evidence collected: {evidence_id} | {source_type} | SHA256={sha256[:16]}...")
-        return _evidence_to_dict(ev)
-
-    except Exception as e:
-        logger.error(f"[Forensics] Failed to collect {source_type}: {e}")
-        return None
-
-
-def _sha256(file_path: str) -> str:
-    """Compute SHA-256 of a file in 64 KB chunks (memory-safe for large files)."""
-    h = hashlib.sha256()
-    with open(file_path, "rb") as f:
-        for chunk in iter(lambda: f.read(65536), b""):
-            h.update(chunk)
-    return h.hexdigest()
-
-
-def _log_chain(db, evidence_id: str, action: str, performed_by: str,
-               reason: str, detail: str = None):
-    """Insert one ChainOfCustody row. Always called inside an open db session."""
-    entry = ChainOfCustody(
+def log_custody(
+    db: Session, evidence_id: str, action: str, examiner: str, reason: str = ""
+) -> CustodyEntry:
+    last = db.scalars(select(CustodyEntry).order_by(CustodyEntry.id.desc()).limit(1)).first()
+    prev = last.entry_hash if last else GENESIS
+    ts = utcnow()
+    entry = CustodyEntry(
         evidence_id=evidence_id,
         action=action,
-        performed_by=performed_by,
+        examiner=examiner,
         reason=reason,
-        detail=detail,
+        timestamp=ts,
+        prev_hash=prev,
+        entry_hash=_entry_hash(prev, evidence_id, action, examiner, reason, ts),
     )
     db.add(entry)
+    db.flush()
+    return entry
 
 
-def _evidence_to_dict(e: Evidence) -> Dict:
+def verify_chain(db: Session) -> dict[str, Any]:
+    """Recompute every link. Any edited, inserted or deleted row breaks the chain."""
+    prev = GENESIS
+    count = 0
+    for e in db.scalars(select(CustodyEntry).order_by(CustodyEntry.id)):
+        expected = _entry_hash(prev, e.evidence_id, e.action, e.examiner, e.reason, e.timestamp)
+        if e.prev_hash != prev or e.entry_hash != expected:
+            return {"valid": False, "entries_checked": count, "broken_at_entry": e.id}
+        prev = e.entry_hash
+        count += 1
+    return {"valid": True, "entries_checked": count, "head": prev}
+
+
+def store_evidence(
+    db: Session,
+    data: bytes,
+    name: str,
+    kind: str,
+    examiner: str,
+    description: str = "",
+    incident_id: int | None = None,
+    is_demo: bool = False,
+) -> Evidence:
+    s = get_settings()
+    evidence_id = str(uuid.uuid4())
+    rel = Path(evidence_id) / safe_filename(name)
+    path = s.evidence_dir / rel
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_bytes(data)
+    path.chmod(0o444)  # read-only on disk; integrity is still proven by hashes, not perms
+    sha256, md5 = hash_bytes(data)
+    ev = Evidence(
+        id=evidence_id,
+        name=safe_filename(name),
+        kind=kind,
+        stored_path=rel.as_posix(),
+        size_bytes=len(data),
+        sha256=sha256,
+        md5=md5,
+        collected_by=examiner,
+        description=description,
+        incident_id=incident_id,
+        is_demo=is_demo,
+    )
+    db.add(ev)
+    db.flush()
+    log_custody(
+        db, evidence_id, "COLLECTED", examiner, f"sha256={sha256} md5={md5} size={len(data)}"
+    )
+    return ev
+
+
+def evidence_path(ev: Evidence) -> Path:
+    base = get_settings().evidence_dir.resolve()
+    path = (base / ev.stored_path).resolve()
+    if base not in path.parents:  # defence in depth against path traversal
+        raise ValueError("evidence path escapes the evidence directory")
+    return path
+
+
+def verify_evidence(db: Session, ev: Evidence, examiner: str) -> dict[str, Any]:
+    path = evidence_path(ev)
+    if not path.exists():
+        log_custody(db, ev.id, "VERIFY_FAILED", examiner, "file missing")
+        return {"status": "MISSING", "evidence_id": ev.id}
+    sha256, md5 = hash_file(path)
+    ok = sha256 == ev.sha256 and md5 == ev.md5
+    log_custody(db, ev.id, "VERIFIED" if ok else "VERIFY_FAILED", examiner, f"sha256={sha256}")
     return {
-        "id": e.id,
-        "alert_id": e.alert_id,
-        "source_type": e.source_type,
-        "file_path": e.file_path,
-        "sha256_hash": e.sha256_hash,
-        "description": e.description,
-        "collected_at": e.collected_at.isoformat() if e.collected_at else None,
-        "collected_by": e.collected_by,
+        "status": "INTACT" if ok else "MODIFIED",
+        "evidence_id": ev.id,
+        "expected_sha256": ev.sha256,
+        "actual_sha256": sha256,
     }
 
 
-def _chain_to_dict(c: ChainOfCustody) -> Dict:
-    return {
-        "id": c.id,
-        "evidence_id": c.evidence_id,
-        "action": c.action,
-        "performed_by": c.performed_by,
-        "reason": c.reason,
-        "detail": c.detail,
-        "timestamp": c.timestamp.isoformat() if c.timestamp else None,
-    }
+def export_bundle(db: Session, items: list[Evidence], examiner: str, reason: str) -> bytes:
+    """ZIP containing the files, a hash manifest and the custody log for each item."""
+    buf = io.BytesIO()
+    manifest = []
+    with zipfile.ZipFile(buf, "w", zipfile.ZIP_DEFLATED) as zf:
+        for ev in items:
+            log_custody(db, ev.id, "EXPORTED", examiner, reason)
+            path = evidence_path(ev)
+            if path.exists():
+                zf.write(path, f"evidence/{ev.id}/{ev.name}")
+            custody = [
+                {
+                    "action": c.action,
+                    "examiner": c.examiner,
+                    "reason": c.reason,
+                    "timestamp": c.timestamp.isoformat() + "Z",
+                    "entry_hash": c.entry_hash,
+                }
+                for c in db.scalars(
+                    select(CustodyEntry)
+                    .where(CustodyEntry.evidence_id == ev.id)
+                    .order_by(CustodyEntry.id)
+                )
+            ]
+            manifest.append(
+                {
+                    "id": ev.id,
+                    "name": ev.name,
+                    "sha256": ev.sha256,
+                    "md5": ev.md5,
+                    "size_bytes": ev.size_bytes,
+                    "collected_by": ev.collected_by,
+                    "collected_at": ev.collected_at.isoformat() + "Z",
+                    "custody": custody,
+                }
+            )
+        zf.writestr(
+            "manifest.json",
+            json.dumps(
+                {
+                    "exported_by": examiner,
+                    "exported_at": utcnow().isoformat() + "Z",
+                    "items": manifest,
+                },
+                indent=2,
+            ),
+        )
+    return buf.getvalue()

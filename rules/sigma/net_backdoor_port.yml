@@ -1,0 +1,23 @@
+title: Connection To Common Backdoor Or RAT Port
+id: 6f1c2b4e-6a52-4a1f-9a6e-1b7b0c0f4c01
+status: experimental
+description: New TCP connection to a port commonly used by Metasploit handlers, RATs or IRC botnets.
+author: Adeel Ahmad
+date: 2026-12-15
+references:
+  - https://attack.mitre.org/techniques/T1571/
+logsource:
+  product: forensight
+  category: network_connection
+detection:
+  selection:
+    transport: TCP
+    tcp_flags: S
+    dst_port: [4444, 1337, 31337, 12345, 6667]
+  condition: selection
+falsepositives:
+  - Developers running local services on these ports
+level: high
+tags:
+  - attack.command_and_control
+  - attack.t1571

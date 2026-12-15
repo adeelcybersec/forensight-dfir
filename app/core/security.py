@@ -1,64 +1,65 @@
-from datetime import datetime, timedelta, timezone
-from typing import Optional
+"""Password hashing (PBKDF2-SHA256, stdlib) and JWT access tokens (PyJWT)."""
 
-from fastapi import Depends, HTTPException, status
-from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
-from jose import JWTError, jwt
-from passlib.context import CryptContext
+from __future__ import annotations
 
-from app.core.config import settings
+import base64
+import hashlib
+import hmac
+import secrets
+from datetime import UTC, datetime, timedelta
 
-pwd_ctx = CryptContext(schemes=["pbkdf2_sha256"], deprecated="auto")
-bearer_scheme = HTTPBearer(auto_error=False)
+import jwt
 
-ACCESS_TOKEN_EXPIRE_MINUTES = 60
+from app.core.config import get_settings
 
-
-def hash_password(password: str) -> str:
-    return pwd_ctx.hash(password)
-
-
-def verify_password(plain: str, hashed: str) -> bool:
-    return pwd_ctx.verify(plain, hashed)
+PBKDF2_ITERATIONS = 600_000  # OWASP 2023 recommendation for PBKDF2-HMAC-SHA256
+ROLES = ("viewer", "analyst", "admin")
+MIN_PASSWORD_LENGTH = 12
 
 
-def create_access_token(data: dict, expires_minutes: int = ACCESS_TOKEN_EXPIRE_MINUTES) -> str:
-    # FIX: was missing expiry — tokens never expired
-    to_encode = data.copy()
-    expire = datetime.now(timezone.utc) + timedelta(minutes=expires_minutes)
-    to_encode.update({"exp": expire})
-    return jwt.encode(to_encode, settings.secret_key, algorithm="HS256")
+def hash_password(password: str, iterations: int = PBKDF2_ITERATIONS) -> str:
+    salt = secrets.token_bytes(16)
+    digest = hashlib.pbkdf2_hmac("sha256", password.encode(), salt, iterations)
+    b64 = base64.b64encode
+    return f"pbkdf2_sha256${iterations}${b64(salt).decode()}${b64(digest).decode()}"
 
 
-def decode_token(token: str) -> Optional[dict]:
+def verify_password(password: str, stored: str) -> bool:
     try:
-        return jwt.decode(token, settings.secret_key, algorithms=["HS256"])
-    except JWTError:
-        return None
+        scheme, iters, salt_b64, hash_b64 = stored.split("$")
+    except ValueError:
+        return False
+    if scheme != "pbkdf2_sha256":
+        return False
+    salt = base64.b64decode(salt_b64)
+    expected = base64.b64decode(hash_b64)
+    actual = hashlib.pbkdf2_hmac("sha256", password.encode(), salt, int(iters))
+    return hmac.compare_digest(actual, expected)
 
 
-def get_bearer_token(
-    credentials: Optional[HTTPAuthorizationCredentials] = Depends(bearer_scheme),
-) -> Optional[str]:
-    if not credentials:
-        return None
-    return credentials.credentials
+def create_access_token(username: str, role: str, minutes: int | None = None) -> str:
+    s = get_settings()
+    now = datetime.now(UTC)
+    payload = {
+        "sub": username,
+        "role": role,
+        "iat": now,
+        "exp": now + timedelta(minutes=minutes or s.access_token_minutes),
+    }
+    return jwt.encode(payload, s.secret_key.get_secret_value(), algorithm="HS256")
 
 
-def get_current_user_optional(token: Optional[str] = Depends(get_bearer_token)) -> Optional[dict]:
-    """Returns user payload or None — for endpoints that work with or without auth."""
-    if not token:
-        return None
-    return decode_token(token)
-
-
-def require_auth(token: Optional[str] = Depends(get_bearer_token)) -> dict:
-    """Raises 401 if no valid token."""
-    payload = decode_token(token) if token else None
-    if not payload:
-        raise HTTPException(
-            status_code=status.HTTP_401_UNAUTHORIZED,
-            detail="Invalid or missing token",
-            headers={"WWW-Authenticate": "Bearer"},
+def decode_token(token: str) -> dict | None:
+    try:
+        return jwt.decode(
+            token,
+            get_settings().secret_key.get_secret_value(),
+            algorithms=["HS256"],
+            options={"require": ["exp", "sub"]},
         )
-    return payload
+    except jwt.PyJWTError:
+        return None
+
+
+def role_at_least(role: str, minimum: str) -> bool:
+    return role in ROLES and ROLES.index(role) >= ROLES.index(minimum)

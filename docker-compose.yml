@@ -1,0 +1,40 @@
+# One-command start:   cp .env.example .env   (edit secrets)   &&   docker compose up --build
+# With PostgreSQL:     docker compose --profile postgres up --build   (and set FORENSIGHT_DB_URL)
+services:
+  api:
+    build: .
+    env_file: .env
+    environment:
+      FORENSIGHT_CORS_ORIGINS: http://localhost:8501
+    ports:
+      - "127.0.0.1:8000:8000"   # bound to localhost only; put a TLS reverse proxy in front for remote use
+    volumes:
+      - forensight-data:/app/data
+    restart: unless-stopped
+
+  dashboard:
+    build: .
+    command: ["streamlit", "run", "app/dashboard/Home.py", "--server.port=8501",
+              "--server.address=0.0.0.0", "--browser.gatherUsageStats=false"]
+    environment:
+      FORENSIGHT_API_URL: http://api:8000/api/v1
+    ports:
+      - "127.0.0.1:8501:8501"
+    depends_on:
+      api:
+        condition: service_healthy
+    restart: unless-stopped
+
+  db:
+    image: postgres:16-alpine
+    profiles: ["postgres"]
+    environment:
+      POSTGRES_DB: forensight
+      POSTGRES_USER: forensight
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}
+    volumes:
+      - pg-data:/var/lib/postgresql/data
+
+volumes:
+  forensight-data:
+  pg-data:
