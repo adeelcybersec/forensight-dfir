@@ -1,0 +1,13 @@
+.git
+.env
+.env.*
+venv
+.venv
+**/__pycache__
+data
+models/*.joblib
+lab/pcaps
+.pytest_cache
+.mypy_cache
+.ruff_cache
+docs/assets/*.gif
