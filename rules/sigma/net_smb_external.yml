@@ -1,0 +1,28 @@
+title: SMB Connection To External Address
+id: 6f1c2b4e-6a52-4a1f-9a6e-1b7b0c0f4c04
+status: experimental
+description: New SMB (445/tcp) connection to an address outside RFC 1918 space.
+author: Adeel Ahmad
+date: 2026-12-15
+references:
+  - https://attack.mitre.org/techniques/T1021/002/
+logsource:
+  product: forensight
+  category: network_connection
+detection:
+  selection:
+    transport: TCP
+    tcp_flags: S
+    dst_port: 445
+  internal_destination:
+    dst_ip|cidr:
+      - 10.0.0.0/8
+      - 172.16.0.0/12
+      - 192.168.0.0/16
+  condition: selection and not internal_destination
+falsepositives:
+  - Cloud file shares reached over SMB (rare and discouraged)
+level: medium
+tags:
+  - attack.lateral_movement
+  - attack.t1021.002

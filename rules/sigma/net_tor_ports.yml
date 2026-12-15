@@ -1,0 +1,23 @@
+title: Connection To Default Tor Ports
+id: 6f1c2b4e-6a52-4a1f-9a6e-1b7b0c0f4c02
+status: experimental
+description: New TCP connection to a default Tor ORPort, DirPort or SOCKS port.
+author: Adeel Ahmad
+date: 2026-12-15
+references:
+  - https://attack.mitre.org/techniques/T1090/003/
+logsource:
+  product: forensight
+  category: network_connection
+detection:
+  selection:
+    transport: TCP
+    tcp_flags: S
+    dst_port: [9001, 9030, 9050, 9150]
+  condition: selection
+falsepositives:
+  - Sanctioned Tor Browser use
+level: medium
+tags:
+  - attack.command_and_control
+  - attack.t1090.003
