@@ -259,13 +259,12 @@ def incidents_page() -> None:
     incs = get("/incidents") or []
     if not incs:
         st.info("No incidents yet. They are created automatically for high/critical alerts.")
-    with st.expander("Open a new incident"):
-        with st.form("new_inc"):
-            t = st.text_input("Title")
-            s = st.selectbox("Severity", SEV_ORDER[::-1], index=2)
-            if st.form_submit_button("Create") and t:
-                api("POST", "/incidents", json={"title": t, "severity": s})
-                st.rerun()
+    with st.expander("Open a new incident"), st.form("new_inc"):
+        t = st.text_input("Title")
+        s = st.selectbox("Severity", SEV_ORDER[::-1], index=2)
+        if st.form_submit_button("Create") and t:
+            api("POST", "/incidents", json={"title": t, "severity": s})
+            st.rerun()
     if not incs:
         return
     df = pd.DataFrame(incs)
@@ -489,12 +488,16 @@ def settings_page() -> None:
         u = c[0].text_input("Username")
         p = c[1].text_input("Password (min 12)", type="password")
         role = c[2].selectbox("Role", ["viewer", "analyst", "admin"])
-        if st.form_submit_button("Create user") and u and p:
-            if (
+        if (
+            st.form_submit_button("Create user")
+            and u
+            and p
+            and (
                 api("POST", "/auth/users", json={"username": u, "password": p, "role": role})
                 is not None
-            ):
-                st.success("User created")
+            )
+        ):
+            st.success("User created")
     st.subheader("Response actions")
     st.dataframe(pd.DataFrame(get("/response/actions") or []), hide_index=True, width="stretch")
 
