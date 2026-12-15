@@ -1,0 +1,67 @@
+{
+  "version": "1.0.0",
+  "trained_at": "2026-12-15T15:59:10+00:00",
+  "algorithm": "StandardScaler + IsolationForest(n_estimators=200, random_state=42)",
+  "features": [
+    "packets",
+    "bytes",
+    "distinct_dst_ips",
+    "distinct_dst_ports",
+    "syn_ratio",
+    "udp_ratio",
+    "icmp_ratio",
+    "mean_len",
+    "wellknown_port_ratio",
+    "pkts_per_sec"
+  ],
+  "window_seconds": 60,
+  "min_packets": 5,
+  "threshold": 0.1576,
+  "dataset": "ForenSight synthetic lab traffic (app/lab/synth.py); NOT real-world data",
+  "train_windows": 3208,
+  "test_windows": 2146,
+  "test_malicious_windows": 165,
+  "metrics": {
+    "precision": 0.095,
+    "recall": 0.012,
+    "f1": 0.022,
+    "false_positive_rate": 0.0096,
+    "confusion": {
+      "tp": 2,
+      "fp": 19,
+      "tn": 1962,
+      "fn": 163
+    },
+    "per_scenario_recall": {
+      "port_scan": {
+        "malicious_windows": 1,
+        "recall": 1.0
+      },
+      "host_sweep": {
+        "malicious_windows": 1,
+        "recall": 1.0
+      },
+      "ssh_brute_force": {
+        "malicious_windows": 2,
+        "recall": 0.0
+      },
+      "syn_flood": {
+        "malicious_windows": 151,
+        "recall": 0.0
+      },
+      "c2_beacon": {
+        "malicious_windows": 8,
+        "recall": 0.0
+      },
+      "backdoor_port": {
+        "malicious_windows": 1,
+        "recall": 0.0
+      },
+      "rdp_from_internet": {
+        "malicious_windows": 1,
+        "recall": 0.0
+      }
+    }
+  },
+  "sklearn_version": "1.10.0"
+}

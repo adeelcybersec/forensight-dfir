@@ -1,0 +1,137 @@
+{
+  "forensight_version": "1.0.0",
+  "python": "3.13.17",
+  "run_at": "2026-12-15T16:01:52Z",
+  "scenarios_detected": "7/7",
+  "rule_false_positives_total": 0,
+  "ml_false_positives_total": 22,
+  "packets_total": 61450,
+  "results": [
+    {
+      "scenario": "benign",
+      "file": "benign.pcap",
+      "packets": 10901,
+      "expected_rule": null,
+      "techniques": [],
+      "detected": null,
+      "rule_alerts": 0,
+      "false_positives": 0,
+      "false_positive_rules": [],
+      "ml_alerts_on_attacker": 0,
+      "ml_false_positives": 1,
+      "seconds": 5.96
+    },
+    {
+      "scenario": "port_scan",
+      "file": "port_scan.pcap",
+      "packets": 8775,
+      "expected_rule": "fs-corr-port-scan",
+      "techniques": [
+        "T1046"
+      ],
+      "detected": true,
+      "rule_alerts": 1,
+      "false_positives": 0,
+      "false_positive_rules": [],
+      "ml_alerts_on_attacker": 1,
+      "ml_false_positives": 4,
+      "seconds": 3.28
+    },
+    {
+      "scenario": "host_sweep",
+      "file": "host_sweep.pcap",
+      "packets": 6718,
+      "expected_rule": "fs-corr-host-sweep",
+      "techniques": [
+        "T1018"
+      ],
+      "detected": true,
+      "rule_alerts": 1,
+      "false_positives": 0,
+      "false_positive_rules": [],
+      "ml_alerts_on_attacker": 1,
+      "ml_false_positives": 4,
+      "seconds": 2.49
+    },
+    {
+      "scenario": "ssh_brute_force",
+      "file": "ssh_brute_force.pcap",
+      "packets": 7024,
+      "expected_rule": "fs-corr-brute-force",
+      "techniques": [
+        "T1110"
+      ],
+      "detected": true,
+      "rule_alerts": 1,
+      "false_positives": 0,
+      "false_positive_rules": [],
+      "ml_alerts_on_attacker": 0,
+      "ml_false_positives": 2,
+      "seconds": 2.59
+    },
+    {
+      "scenario": "syn_flood",
+      "file": "syn_flood.pcap",
+      "packets": 9407,
+      "expected_rule": "fs-corr-ddos",
+      "techniques": [
+        "T1498.001"
+      ],
+      "detected": true,
+      "rule_alerts": 1,
+      "false_positives": 0,
+      "false_positive_rules": [],
+      "ml_alerts_on_attacker": 0,
+      "ml_false_positives": 4,
+      "seconds": 3.37
+    },
+    {
+      "scenario": "c2_beacon",
+      "file": "c2_beacon.pcap",
+      "packets": 5757,
+      "expected_rule": "fs-intel-ip-match",
+      "techniques": [
+        "T1071"
+      ],
+      "detected": true,
+      "rule_alerts": 1,
+      "false_positives": 0,
+      "false_positive_rules": [],
+      "ml_alerts_on_attacker": 0,
+      "ml_false_positives": 1,
+      "seconds": 2.15
+    },
+    {
+      "scenario": "backdoor_port",
+      "file": "backdoor_port.pcap",
+      "packets": 6327,
+      "expected_rule": "sigma:6f1c2b4e-6a52-4a1f-9a6e-1b7b0c0f4c01",
+      "techniques": [
+        "T1571"
+      ],
+      "detected": true,
+      "rule_alerts": 1,
+      "false_positives": 0,
+      "false_positive_rules": [],
+      "ml_alerts_on_attacker": 0,
+      "ml_false_positives": 4,
+      "seconds": 2.38
+    },
+    {
+      "scenario": "rdp_from_internet",
+      "file": "rdp_from_internet.pcap",
+      "packets": 6541,
+      "expected_rule": "sigma:6f1c2b4e-6a52-4a1f-9a6e-1b7b0c0f4c03",
+      "techniques": [
+        "T1021.001"
+      ],
+      "detected": true,
+      "rule_alerts": 1,
+      "false_positives": 0,
+      "false_positive_rules": [],
+      "ml_alerts_on_attacker": 0,
+      "ml_false_positives": 2,
+      "seconds": 2.55
+    }
+  ]
+}
