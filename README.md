@@ -10,13 +10,11 @@
 
 </div>
 
-> **Status:** student portfolio project (v1.0.0). It is tested and validated in a synthetic lab only;
+> **Status:** It is tested and validated in a synthetic lab only;
 > it has **not** been evaluated on production traffic. See [Measured results](#measured-results) and
 > [Known limitations](#known-limitations).
 
 ## Screenshots
-
-Captured from the running stack in demo mode with `python -m lab.screenshots` (synthetic data, bannered).
 
 | Overview | Incidents |
 |---|---|
@@ -24,7 +22,6 @@ Captured from the running stack in demo mode with `python -m lab.screenshots` (s
 | **Alerts** | **Evidence & custody** |
 | ![Alerts](docs/assets/alerts.png) | ![Evidence](docs/assets/evidence.png) |
 
-No animated GIF is included in this release.
 
 ## Features
 
