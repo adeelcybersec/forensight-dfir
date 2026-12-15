@@ -329,20 +329,20 @@ def incidents_page() -> None:
                 st.rerun()
     with tab3:
         st.dataframe(pd.DataFrame(inc["evidence"]), hide_index=True, width="stretch")
-        c = st.columns(2)
+        rc = st.columns(2)
         r = api("GET", f"/incidents/{iid}/report.pdf")
         if r is not None:
-            c[0].download_button(
+            rc[0].download_button(
                 "Download PDF report", r.content, f"incident_{iid}.pdf", "application/pdf"
             )
-        if inc["evidence"] and c[1].button("Prepare evidence bundle (ZIP)"):
+        if inc["evidence"] and rc[1].button("Prepare evidence bundle (ZIP)"):
             z = api(
                 "POST",
                 "/evidence/export",
                 json={"incident_id": iid, "reason": "case export from dashboard"},
             )
             if z is not None:
-                c[1].download_button(
+                rc[1].download_button(
                     "Download bundle", z.content, f"incident_{iid}_evidence.zip", "application/zip"
                 )
 
